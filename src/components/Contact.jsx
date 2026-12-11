@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
 export default function Contact({ onPlaceholderLink }) {
@@ -92,13 +92,6 @@ export default function Contact({ onPlaceholderLink }) {
                   <Mail size={17} />
                 </span>
                 <span>{personalInfo.email}</span>
-              </a>
-
-              <a href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`} className="contact-row">
-                <span className="contact-icon">
-                  <Phone size={17} />
-                </span>
-                <span>{personalInfo.phone}</span>
               </a>
 
               <div className="contact-row">
