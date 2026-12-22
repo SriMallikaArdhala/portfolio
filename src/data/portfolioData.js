@@ -1,98 +1,65 @@
 export const personalInfo = {
   name: "Sri Mallika Ardhala",
+  initials: "SMA",
   logo: "Mallika.dev",
-  title: "Java Full Stack Developer",
+  title: "Full Stack Java Developer",
   location: "Hyderabad, India",
   email: "ardhalamallika@gmail.com",
-  phone: "+91 9505415413",
-  tagline: "Building Modern Web Experiences with Java, Spring Boot & React.",
+  tagline: "Engineering resilient Java backends & expressive React interfaces.",
   heroDescription:
-    "I build responsive web applications and scalable backend solutions using modern Java technologies.",
+    "I design and build database-driven web applications, RESTful microservices with Java & Spring Boot, and responsive user experiences with React.js.",
   summary:
-    "I'm an Information Technology graduate passionate about Java Full Stack Development. I have hands-on knowledge of Core Java, Spring Boot, JDBC, SQL, React.js and REST APIs. I enjoy building database-driven applications, developing backend services and creating responsive user interfaces. I'm continuously improving my technical skills through practical projects and collaborative development.",
-  // Configure your actual URLs below before publishing:
-  githubUrl: "https://github.com/SriMallikaArdhala", // e.g. "https://github.com/your-username"
-  linkedinUrl: "www.linkedin.com/in/sri-mallika-ardhala", // e.g. "https://linkedin.com/in/your-profile"
-  resumePdfUrl: "https://drive.google.com/file/d/1IOUDjoyblvikBqSYalnHG0SUxxrvA-NS/view?usp=drive_link", // e.g. "/resume.pdf" after placing your PDF in public/resume.pdf
-  contactFormEndpoint: "", // e.g. Formspree or backend API endpoint
+    "I'm an Information Technology graduate passionate about Full Stack Java Development. I have hands-on knowledge of Core Java, Spring Boot, Spring JDBC, Hibernate, SQL, React.js, and REST APIs. I enjoy building database-driven applications, developing scalable backend services, and creating responsive user interfaces.",
+  githubUrl: "https://github.com/SriMallikaArdhala",
+  linkedinUrl: "https://www.linkedin.com/in/sri-mallika-ardhala",
+  instagramUrl: "", // Optional: add your Instagram profile URL if you want it linked
+  resumePdfUrl:
+    "https://drive.google.com/file/d/1IOUDjoyblvikBqSYalnHG0SUxxrvA-NS/view?usp=drive_link",
+  contactFormEndpoint: "", // Configure Formspree or backend API endpoint to enable live submissions
 };
 
 export const aboutContent = {
-  paragraphs: [
-    "I'm a B.Tech graduate in Information Technology with a strong interest in Java Full Stack Development.",
-    "My technical interests include backend development, REST API integration, database management and responsive frontend development.",
-    "Through practical training and project development, I have gained experience working with Java, Spring Boot, React.js, JDBC and MySQL.",
-    "I enjoy learning new technologies, solving programming problems and building practical software applications.",
-  ],
-  highlight: "B.Tech in Information Technology | CGPA: 8.6/10",
-  pillars: [
-    {
-      title: "Java Full Stack Development",
-      description:
-        "End-to-end application development combining Core Java, Spring Boot services, and responsive React.js interfaces.",
-      icon: "layers",
-    },
-    {
-      title: "Backend & REST API Development",
-      description:
-        "Designing clean RESTful endpoints, service layers, and third-party API integrations with reliable error handling.",
-      icon: "server",
-    },
-    {
-      title: "Database-Driven Applications",
-      description:
-        "Structuring relational schemas, writing SQL queries, and connecting Java backends with MySQL via JDBC and Spring.",
-      icon: "database",
-    },
+  intro:
+    "I'm a B.Tech graduate in Information Technology (CGPA 8.6/10) from Hyderabad with a strong focus on Full Stack Java Development.",
+  interests:
+    "My technical interests center on backend architecture, REST API integration, relational database design, and responsive frontend engineering.",
+  journey:
+    "Through practical training at Codegnan IT Solutions and hands-on project development, I have built full-stack and microservices-oriented applications using Java, Spring Boot, JDBC, Hibernate, React.js, and MySQL.",
+  goal:
+    "My career goal is to join an engineering team where I can contribute to production Java/Spring Boot backends and modern web interfaces while growing as a software engineer.",
+  highlights: [
+    { value: "8.6", suffix: "/10", label: "B.Tech IT CGPA" },
+    { value: "2022–26", suffix: "", label: "Engineering Degree" },
+    { value: "2", suffix: "+", label: "Core Java Projects" },
+    { value: "3", suffix: "", label: "Credentials & ACM" },
   ],
 };
 
 export const skillCategories = [
   {
     category: "Programming",
-    icon: "code",
-    items: ["Core Java"],
+    accent: "lime",
+    items: ["Java", "JavaScript", "SQL"],
   },
   {
-    category: "Java Technologies",
-    icon: "cpu",
-    items: ["JDBC", "Spring Boot"],
+    category: "Backend",
+    accent: "yellow",
+    items: ["Spring Boot", "Spring JDBC", "Hibernate", "REST APIs", "Microservices"],
   },
   {
     category: "Frontend",
-    icon: "layout",
-    items: ["HTML", "CSS", "JavaScript", "React.js"],
+    accent: "lime",
+    items: ["HTML", "CSS", "Bootstrap", "React.js"],
   },
   {
-    category: "Databases",
-    icon: "database",
-    items: ["SQL", "MySQL", "MongoDB"],
+    category: "Database",
+    accent: "yellow",
+    items: ["MySQL", "MongoDB"],
   },
   {
-    category: "Tools",
-    icon: "wrench",
-    items: [
-      "Eclipse",
-      "IntelliJ IDEA",
-      "VS Code",
-      "Git",
-      "GitHub",
-      "Jira",
-      "MySQL Workbench",
-      "Maven",
-    ],
-  },
-  {
-    category: "Core Concepts",
-    icon: "book",
-    items: [
-      "Object-Oriented Programming",
-      "DBMS",
-      "Java Collections",
-      "Exception Handling",
-      "REST APIs",
-      "Software Development Life Cycle",
-    ],
+    category: "Tools & Cloud",
+    accent: "lime",
+    items: ["Git", "GitHub", "AWS", "Docker", "Jira"],
   },
 ];
 
@@ -100,10 +67,10 @@ export const projects = [
   {
     id: "ecommerce-web-app",
     number: "01",
+    variant: "lime",
     title: "E-Commerce Web Application",
     role: "Full Stack Developer",
     duration: "January 2026 – March 2026",
-    category: "Full Stack",
     description:
       "Developed a responsive e-commerce web application with frontend and backend integration to manage products, customers and orders.",
     overview:
@@ -131,16 +98,16 @@ export const projects = [
       "MySQL",
       "JDBC",
     ],
-    githubUrl: "", // Placeholder: add repository URL
-    liveUrl: "", // Placeholder: add live demo URL if available
+    githubUrl: "",
+    liveUrl: "",
   },
   {
     id: "payment-integration-system",
     number: "02",
+    variant: "yellow",
     title: "Payment Integration System",
     role: "Backend Developer",
     duration: "August 2026 – October 2026",
-    category: "Backend",
     description:
       "Developed backend services for payment processing and integrated PayPal APIs to support payment operations using a microservices architecture.",
     overview:
@@ -165,16 +132,18 @@ export const projects = [
       "Maven",
       "GitHub",
     ],
-    githubUrl: "", // Placeholder: add repository URL
-    liveUrl: "", // Placeholder: add live demo URL if available
+    githubUrl: "",
+    liveUrl: "",
   },
 ];
 
-export const experience = [
+export const timelineItems = [
   {
-    company: "Codegnan IT Solutions",
-    type: "Practical Training Experience",
-    role: "Java Full Stack Trainee",
+    kind: "Practical Training Experience",
+    title: "Java Full Stack Trainee",
+    organization: "Codegnan IT Solutions",
+    period: "Practical Training",
+    accent: "lime",
     details: [
       "Gained practical knowledge of Java, OOP, Collections and SQL.",
       "Practiced developing REST APIs and database-driven applications using Java, Spring Boot and MySQL.",
@@ -182,14 +151,16 @@ export const experience = [
       "Used Git and GitHub for project development.",
     ],
   },
-];
-
-export const education = [
   {
-    degree: "Bachelor of Technology (B.Tech)",
-    branch: "Information Technology",
-    cgpa: "8.6/10",
-    duration: "October 2022 – June 2026",
+    kind: "Education",
+    title: "Bachelor of Technology (B.Tech) — Information Technology",
+    organization: "CGPA: 8.6 / 10",
+    period: "October 2022 – June 2026",
+    accent: "yellow",
+    details: [
+      "Focused on Core Java, Object-Oriented Programming, DBMS, Data Structures, and Software Development Life Cycle.",
+      "Participated in organizing technical and non-technical college events as an ACM Student Member.",
+    ],
   },
 ];
 
@@ -199,17 +170,20 @@ export const certifications = [
     issuer: "NPTEL",
     type: "Certification",
     description: "Completed coursework and assessment in Core Java programming fundamentals.",
+    link: "",
   },
   {
     title: "SQL and Relational Databases",
     issuer: "IBM",
     type: "Certification",
     description: "Completed relational database concepts, SQL querying, and schema fundamentals.",
+    link: "",
   },
   {
     title: "ACM Student Member",
     issuer: "Association for Computing Machinery",
     type: "Achievement & Membership",
     description: "Participated in organizing technical and non-technical college events.",
+    link: "",
   },
 ];

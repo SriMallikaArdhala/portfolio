@@ -6,11 +6,9 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
-import Education from "./components/Education";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { personalInfo } from "./data/portfolioData";
 
 const sectionIds = [
   "home",
@@ -18,48 +16,41 @@ const sectionIds = [
   "skills",
   "projects",
   "experience",
-  "education",
   "certifications",
   "contact",
 ];
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
-  const [toast, setToast] = useState("");
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    const onScroll = () => {
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0;
       setScrollProgress(pct);
-      setShowTopBtn(scrollTop > 360);
+      setShowTopBtn(top > 380);
 
       let current = "home";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el && scrollTop >= el.offsetTop - 140) {
+        if (el && top >= el.offsetTop - 150) {
           current = id;
         }
       }
       setActiveSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const elements = document.querySelectorAll(".fade-section");
+    const els = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -71,32 +62,15 @@ export default function App() {
       },
       { threshold: 0.1 }
     );
-    elements.forEach((el) => observer.observe(el));
+    els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const showToast = (msg) => {
-    setToast(msg);
-  };
-
   useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(""), 4200);
-    return () => clearTimeout(timer);
-  }, [toast]);
-
-  const handleResumeClick = () => {
-    if (personalInfo.resumePdfUrl) {
-      const link = document.createElement("a");
-      link.href = personalInfo.resumePdfUrl;
-      link.download = "Sri_Mallika_Ardhala_Resume.pdf";
-      link.click();
-    } else {
-      showToast(
-        "Resume PDF placeholder: place your resume PDF in public/resume.pdf and set personalInfo.resumePdfUrl in src/data/portfolioData.js."
-      );
-    }
-  };
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(""), 4200);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   return (
     <>
@@ -106,26 +80,19 @@ export default function App() {
         aria-hidden="true"
       />
 
-      <Navbar
-        activeSection={activeSection}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-        onResumeClick={handleResumeClick}
-        onPlaceholderLink={showToast}
-      />
+      <Navbar activeSection={activeSection} />
 
       <main>
-        <Hero onResumeClick={handleResumeClick} onPlaceholderLink={showToast} />
+        <Hero />
         <About />
         <Skills />
-        <Projects onPlaceholderLink={showToast} />
+        <Projects onNotice={setNotice} />
         <Experience />
-        <Education />
         <Certifications />
-        <Contact onPlaceholderLink={showToast} />
+        <Contact onNotice={setNotice} />
       </main>
 
-      <Footer onPlaceholderLink={showToast} />
+      <Footer />
 
       {showTopBtn && (
         <button
@@ -138,10 +105,10 @@ export default function App() {
         </button>
       )}
 
-      {toast && (
+      {notice && (
         <div className="toast" role="status" aria-live="polite">
-          <Info size={17} style={{ color: "var(--accent-primary)", flexShrink: 0 }} />
-          <span>{toast}</span>
+          <Info size={17} style={{ color: "var(--secondary)", flexShrink: 0 }} />
+          <span>{notice}</span>
         </div>
       )}
     </>

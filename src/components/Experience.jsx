@@ -1,38 +1,55 @@
-import { Briefcase } from "lucide-react";
-import { experience } from "../data/portfolioData";
+import { Briefcase, GraduationCap } from "lucide-react";
+import { timelineItems } from "../data/portfolioData";
 
 export default function Experience() {
   return (
-    <section className="section fade-section" id="experience">
+    <section className="section reveal" id="experience">
       <div className="container">
         <div className="section-head">
-          <span className="section-kicker">04. Training</span>
-          <h2 className="section-title">Practical Experience</h2>
+          <span className="section-kicker">04 / Experience &amp; Education</span>
+          <h2 className="section-title">
+            Training &amp; <span className="highlight-lime">Academic</span> Timeline
+          </h2>
         </div>
 
-        <div style={{ display: "grid", gap: "20px" }}>
-          {experience.map((item) => (
-            <div className="card timeline-card" key={item.company}>
+        <div className="timeline-wrap reveal">
+          <div className="timeline-track" aria-hidden="true">
+            <div className="timeline-fill" />
+          </div>
+
+          {timelineItems.map((item) => (
+            <article className={`timeline-entry ${item.accent}`} key={item.title}>
+              <span className="timeline-node" aria-hidden="true" />
               <div className="timeline-head">
                 <div>
-                  <span className="timeline-badge">{item.type}</span>
-                  <h3 style={{ marginTop: "10px", fontSize: "1.22rem" }}>{item.company}</h3>
-                  <p style={{ color: "var(--accent-primary)", fontWeight: 500, fontSize: "0.94rem" }}>
-                    <Briefcase
-                      size={14}
-                      style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }}
-                    />
-                    {item.role}
+                  <span className="timeline-kind">{item.kind}</span>
+                  <h3 style={{ marginTop: "10px", fontSize: "1.25rem" }}>{item.title}</h3>
+                  <p className="timeline-org">
+                    {item.kind === "Education" ? (
+                      <GraduationCap
+                        size={15}
+                        style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }}
+                      />
+                    ) : (
+                      <Briefcase
+                        size={15}
+                        style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }}
+                      />
+                    )}
+                    {item.organization}
                   </p>
                 </div>
+                <span className="mono" style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+                  {item.period}
+                </span>
               </div>
 
-              <ul className="project-list" style={{ marginBottom: 0 }}>
+              <ul className="timeline-list">
                 {item.details.map((detail, idx) => (
                   <li key={idx}>{detail}</li>
                 ))}
               </ul>
-            </div>
+            </article>
           ))}
         </div>
       </div>

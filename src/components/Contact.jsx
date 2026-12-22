@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Github, Instagram, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
-export default function Contact({ onPlaceholderLink }) {
+export default function Contact({ onNotice }) {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -23,8 +23,7 @@ export default function Contact({ onPlaceholderLink }) {
       return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setStatus({ type: "error", text: "Please enter a valid email address." });
       return;
     }
@@ -32,104 +31,114 @@ export default function Contact({ onPlaceholderLink }) {
     if (!personalInfo.contactFormEndpoint) {
       setStatus({
         type: "info",
-        text: `Contact form backend is not configured yet. Please email directly at ${personalInfo.email} or configure personalInfo.contactFormEndpoint in src/data/portfolioData.js.`,
+        text: `Contact form backend is not configured. Please email directly at ${personalInfo.email}.`,
       });
       return;
     }
 
     setSubmitting(true);
     try {
-      const response = await fetch(personalInfo.contactFormEndpoint, {
+      const res = await fetch(personalInfo.contactFormEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ name, email, subject, message }),
       });
-
-      if (!response.ok) {
-        throw new Error("Request failed");
-      }
-
-      setStatus({ type: "success", text: "Your message has been sent successfully!" });
+      if (!res.ok) throw new Error("Request failed");
+      setStatus({ type: "success", text: "Message sent successfully!" });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch {
       setStatus({
         type: "error",
-        text: `Could not send message via endpoint. Please email directly at ${personalInfo.email}.`,
+        text: `Unable to send via endpoint. Please email directly at ${personalInfo.email}.`,
       });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleExternalClick = (e, url, label) => {
-    if (!url) {
+  const handleInstagramClick = (e) => {
+    if (!personalInfo.instagramUrl) {
       e.preventDefault();
-      onPlaceholderLink(
-        `${label} profile URL is a placeholder. Set personalInfo.${label.toLowerCase()}Url in src/data/portfolioData.js.`
+      onNotice(
+        "Instagram profile URL is not configured yet. Add personalInfo.instagramUrl in src/data/portfolioData.js."
       );
     }
   };
 
   return (
-    <section className="section section-secondary fade-section" id="contact">
+    <section className="section reveal" id="contact">
       <div className="container">
         <div className="section-head">
-          <span className="section-kicker">07. Get In Touch</span>
-          <h2 className="section-title">Let&apos;s Connect</h2>
+          <span className="section-kicker">06 / Contact</span>
+          <h2 className="section-title">
+            Let&apos;s <span className="highlight-lime">Connect</span> &amp; Build
+          </h2>
         </div>
 
         <div className="contact-grid">
-          <div className="card">
-            <h3 style={{ fontSize: "1.25rem", marginBottom: "10px" }}>Contact Information</h3>
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.94rem" }}>
-              I&apos;m open to entry-level Java Full Stack Developer opportunities, technical
-              discussions and professional collaborations.
+          <div className="contact-panel">
+            <h3 style={{ fontSize: "1.3rem", marginBottom: "8px" }}>Direct Channels</h3>
+            <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>
+              Open to Full Stack Java Developer, Backend Developer, and Software Engineer roles.
             </p>
 
-            <div className="contact-list">
-              <a href={`mailto:${personalInfo.email}`} className="contact-row">
+            <div className="contact-links">
+              <a href={`mailto:${personalInfo.email}`} className="contact-link-row">
                 <span className="contact-icon">
-                  <Mail size={17} />
+                  <Mail size={18} />
                 </span>
                 <span>{personalInfo.email}</span>
               </a>
 
-              <div className="contact-row">
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-link-row"
+              >
                 <span className="contact-icon">
-                  <MapPin size={17} />
+                  <Linkedin size={18} />
+                </span>
+                <span>LinkedIn — sri-mallika-ardhala</span>
+              </a>
+
+              <a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-link-row"
+              >
+                <span className="contact-icon">
+                  <Github size={18} />
+                </span>
+                <span>GitHub — SriMallikaArdhala</span>
+              </a>
+
+              <a
+                href={personalInfo.instagramUrl || "#contact"}
+                target={personalInfo.instagramUrl ? "_blank" : undefined}
+                rel={personalInfo.instagramUrl ? "noopener noreferrer" : undefined}
+                className="contact-link-row"
+                onClick={handleInstagramClick}
+              >
+                <span className="contact-icon">
+                  <Instagram size={18} />
+                </span>
+                <span>
+                  {personalInfo.instagramUrl ? "Instagram" : "Instagram (Configure URL)"}
+                </span>
+              </a>
+
+              <div className="contact-link-row">
+                <span className="contact-icon">
+                  <MapPin size={18} />
                 </span>
                 <span>{personalInfo.location}</span>
               </div>
             </div>
-
-            <div className="hero-socials">
-              <a
-                href={personalInfo.githubUrl || "#contact"}
-                target={personalInfo.githubUrl ? "_blank" : undefined}
-                rel={personalInfo.githubUrl ? "noopener noreferrer" : undefined}
-                className="social-pill"
-                onClick={(e) => handleExternalClick(e, personalInfo.githubUrl, "GitHub")}
-              >
-                <Github size={15} />
-                <span>GitHub</span>
-                {!personalInfo.githubUrl && <span className="placeholder-tag">Placeholder</span>}
-              </a>
-
-              <a
-                href={personalInfo.linkedinUrl || "#contact"}
-                target={personalInfo.linkedinUrl ? "_blank" : undefined}
-                rel={personalInfo.linkedinUrl ? "noopener noreferrer" : undefined}
-                className="social-pill"
-                onClick={(e) => handleExternalClick(e, personalInfo.linkedinUrl, "LinkedIn")}
-              >
-                <Linkedin size={15} />
-                <span>LinkedIn</span>
-                {!personalInfo.linkedinUrl && <span className="placeholder-tag">Placeholder</span>}
-              </a>
-            </div>
           </div>
 
-          <form className="card" onSubmit={handleSubmit} noValidate>
+          <form className="contact-panel" onSubmit={handleSubmit} noValidate>
             <div className="form-group">
               <label htmlFor="name">Name</label>
               <input
@@ -162,7 +171,7 @@ export default function Contact({ onPlaceholderLink }) {
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="Opportunity / Collaboration"
+                placeholder="Role / Technical Collaboration"
                 value={form.subject}
                 onChange={handleChange}
                 required

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Download, Github, Linkedin, Menu, Moon, Sun, X } from "lucide-react";
+import { FileText, Github, Linkedin, Menu, X } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
 const navItems = [
@@ -8,37 +8,20 @@ const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({
-  activeSection,
-  theme,
-  onToggleTheme,
-  onResumeClick,
-  onPlaceholderLink,
-}) {
+export default function Navbar({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleLinkClick = () => setMenuOpen(false);
-
-  const handleExternalClick = (e, url, label) => {
-    if (!url) {
-      e.preventDefault();
-      onPlaceholderLink(
-        `${label} profile URL is a placeholder. Set personalInfo.${label.toLowerCase()}Url in src/data/portfolioData.js.`
-      );
-    }
-  };
 
   return (
     <header className="navbar">
       <div className="container nav-inner">
         <a href="#home" className="nav-logo">
-          <span>{personalInfo.logo.split(".")[0]}</span>
-          <span className="nav-logo-accent">.dev</span>
+          <span className="logo-badge">{personalInfo.initials}</span>
+          <span>
+            Mallika<span className="highlight-lime">.dev</span>
+          </span>
         </a>
 
         <nav className={`nav-links ${menuOpen ? "open" : ""}`} aria-label="Primary Navigation">
@@ -47,7 +30,7 @@ export default function Navbar({
               key={item.id}
               href={`#${item.id}`}
               className={`nav-link ${activeSection === item.id ? "active" : ""}`}
-              onClick={handleLinkClick}
+              onClick={() => setMenuOpen(false)}
             >
               {item.label}
             </a>
@@ -56,52 +39,38 @@ export default function Navbar({
 
         <div className="nav-actions">
           <a
-            href={personalInfo.githubUrl || "#contact"}
-            target={personalInfo.githubUrl ? "_blank" : undefined}
-            rel={personalInfo.githubUrl ? "noopener noreferrer" : undefined}
+            href={personalInfo.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="icon-btn"
-            aria-label="GitHub profile (placeholder until configured)"
-            title={personalInfo.githubUrl ? "GitHub" : "GitHub (Configure URL)"}
-            onClick={(e) => handleExternalClick(e, personalInfo.githubUrl, "GitHub")}
+            aria-label="GitHub profile"
+            title="GitHub"
           >
             <Github size={17} />
           </a>
 
           <a
-            href={personalInfo.linkedinUrl || "#contact"}
-            target={personalInfo.linkedinUrl ? "_blank" : undefined}
-            rel={personalInfo.linkedinUrl ? "noopener noreferrer" : undefined}
+            href={personalInfo.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="icon-btn"
-            aria-label="LinkedIn profile (placeholder until configured)"
-            title={personalInfo.linkedinUrl ? "LinkedIn" : "LinkedIn (Configure URL)"}
-            onClick={(e) => handleExternalClick(e, personalInfo.linkedinUrl, "LinkedIn")}
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
           >
             <Linkedin size={17} />
           </a>
 
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={onResumeClick}
-            title={
-              personalInfo.resumePdfUrl
-                ? "Download Resume PDF"
-                : "Resume PDF placeholder — configure public/resume.pdf"
-            }
-          >
-            <Download size={15} />
-            <span>Resume</span>
-          </button>
-
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title="Toggle light/dark theme"
-          >
-            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          {personalInfo.resumePdfUrl && (
+            <a
+              href={personalInfo.resumePdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+            >
+              <FileText size={15} />
+              <span>Resume</span>
+            </a>
+          )}
 
           <button
             type="button"

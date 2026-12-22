@@ -1,117 +1,125 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, Code2, Database, Download, Github, Layers, Linkedin, Mail, Server } from "lucide-react";
+import { ArrowUpRight, Terminal } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
-import profileImg from "../assets/profile.jpg";
 
-const techHighlights = ["Java", "Spring Boot", "React.js", "MySQL"];
-
-export default function Hero({ onResumeClick, onPlaceholderLink }) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % techHighlights.length);
-    }, 2200);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleExternalClick = (e, url, label) => {
-    if (!url) {
-      e.preventDefault();
-      onPlaceholderLink(
-        `${label} profile URL is a placeholder. Set personalInfo.${label.toLowerCase()}Url in src/data/portfolioData.js.`
-      );
-    }
-  };
-
+export default function Hero() {
   return (
     <section className="hero section" id="home">
-      <div className="hero-glow-bg" aria-hidden="true" />
-      <div className="container hero-grid">
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-grid-lines" />
+        <div className="hero-orb orb-lime" />
+        <div className="hero-orb orb-yellow" />
+      </div>
+
+      <div className="container hero-layout">
         <div>
-          <p className="hero-intro">HELLO, I&apos;M</p>
-          <h1 className="hero-name">
-            <span className="gradient-text">{personalInfo.name}</span>
+          <div className="status-pill hero-reveal">
+            <span className="status-dot" />
+            <span>Open to Full Stack Java &amp; Backend Opportunities</span>
+          </div>
+
+          <h1 className="hero-title hero-reveal hero-reveal-2">
+            Hi, I&apos;m <span className="highlight-lime">Sri Mallika</span>{" "}
+            <span className="highlight-yellow">Ardhala</span>
           </h1>
-          <div className="hero-role-row">
+
+          <p className="hero-role hero-reveal hero-reveal-3">
+            <Terminal size={20} />
             <span>{personalInfo.title}</span>
-            <span aria-hidden="true">•</span>
-            <span className="hero-animated-stack">
-              {techHighlights[index]}
-              <span className="hero-cursor">|</span>
-            </span>
-          </div>
-          <p className="hero-desc">{personalInfo.heroDescription}</p>
+          </p>
 
-          <div className="hero-cta">
+          <p className="hero-copy hero-reveal hero-reveal-4">
+            I engineer database-driven <span className="highlight-lime">Java &amp; Spring Boot</span>{" "}
+            backends, scalable <span className="highlight-yellow">RESTful microservices</span>, and
+            clean <span className="highlight-lime">React.js</span> interfaces from Hyderabad, India.
+          </p>
+
+          <div className="hero-actions hero-reveal hero-reveal-5">
             <a href="#projects" className="btn btn-primary">
-              <span>Explore My Projects</span>
-              <ArrowRight size={17} />
+              <span>Explore My Work</span>
+              <ArrowUpRight size={17} />
             </a>
-            <button type="button" className="btn btn-outline" onClick={onResumeClick}>
-              <Download size={17} />
-              <span>Download Resume</span>
-            </button>
-            <a href="#contact" className="btn btn-outline">
-              Contact Me
+            <a href="#contact" className="btn btn-secondary">
+              <span>Let&apos;s Connect</span>
             </a>
           </div>
 
-          <div className="hero-socials">
-            <a
-              href={personalInfo.githubUrl || "#contact"}
-              target={personalInfo.githubUrl ? "_blank" : undefined}
-              rel={personalInfo.githubUrl ? "noopener noreferrer" : undefined}
-              className="social-pill"
-              onClick={(e) => handleExternalClick(e, personalInfo.githubUrl, "GitHub")}
-            >
-              <Github size={15} />
-              <span>GitHub</span>
-              {!personalInfo.githubUrl && <span className="placeholder-tag">Placeholder</span>}
-            </a>
-
-            <a
-              href={personalInfo.linkedinUrl || "#contact"}
-              target={personalInfo.linkedinUrl ? "_blank" : undefined}
-              rel={personalInfo.linkedinUrl ? "noopener noreferrer" : undefined}
-              className="social-pill"
-              onClick={(e) => handleExternalClick(e, personalInfo.linkedinUrl, "LinkedIn")}
-            >
-              <Linkedin size={15} />
-              <span>LinkedIn</span>
-              {!personalInfo.linkedinUrl && <span className="placeholder-tag">Placeholder</span>}
-            </a>
-
-            <a href={`mailto:${personalInfo.email}`} className="social-pill">
-              <Mail size={15} />
-              <span>Email</span>
-            </a>
+          <div className="hero-meta-strip hero-reveal hero-reveal-5">
+            <span>// Core Java • Spring Boot</span>
+            <span>// React.js • MySQL</span>
+            <span>// Hyderabad, IN</span>
           </div>
         </div>
 
-        <div className="hero-visual">
-          <div className="profile-frame">
-            <div className="profile-glow" aria-hidden="true" />
-            <img
-              src={profileImg}
-              alt="Sri Mallika Ardhala — Java Full Stack Developer"
-              className="profile-photo"
-            />
-            <div className="float-badge fb-1">
-              <Code2 size={14} />
-              <span>Java</span>
+        <div className="dev-visual-wrap hero-reveal hero-reveal-3">
+          <div className="geo-float geo-1" aria-hidden="true" />
+          <div className="geo-float geo-2" aria-hidden="true" />
+
+          <div className="code-console" aria-label="Developer architecture illustration">
+            <div className="console-bar">
+              <div className="console-dots">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span className="console-title">DeveloperProfile.java</span>
             </div>
-            <div className="float-badge fb-2">
-              <Server size={14} />
-              <span>Spring Boot</span>
-            </div>
-            <div className="float-badge fb-3">
-              <Layers size={14} />
-              <span>React.js</span>
-            </div>
-            <div className="float-badge fb-4">
-              <Database size={14} />
-              <span>MySQL</span>
+
+            <div className="console-body">
+              <div className="code-line">
+                <span className="line-num">1</span>
+                <span>
+                  <span className="c-ann">@RestController</span>
+                </span>
+              </div>
+              <div className="code-line">
+                <span className="line-num">2</span>
+                <span>
+                  <span className="c-kw">public class</span>{" "}
+                  <span className="c-fn">MallikaDev</span> &#123;
+                </span>
+              </div>
+              <div className="code-line">
+                <span className="line-num">3</span>
+                <span>
+                  &nbsp;&nbsp;<span className="c-kw">String</span> role ={" "}
+                  <span className="c-str">&quot;Full Stack Java&quot;</span>;
+                </span>
+              </div>
+              <div className="code-line">
+                <span className="line-num">4</span>
+                <span>
+                  &nbsp;&nbsp;<span className="c-kw">String[]</span> stack = &#123;
+                  <span className="c-str">&quot;Spring Boot&quot;</span>,{" "}
+                  <span className="c-str">&quot;React&quot;</span>,{" "}
+                  <span className="c-str">&quot;MySQL&quot;</span>&#125;;
+                </span>
+              </div>
+              <div className="code-line">
+                <span className="line-num">5</span>
+                <span>
+                  &nbsp;&nbsp;<span className="c-kw">boolean</span> readyToBuild ={" "}
+                  <span className="c-fn">true</span>;
+                </span>
+              </div>
+              <div className="code-line">
+                <span className="line-num">6</span>
+                <span>&#125;</span>
+              </div>
+
+              <div className="arch-flow">
+                <div className="arch-node">
+                  <strong>React UI</strong>
+                  <span>Frontend</span>
+                </div>
+                <div className="arch-node yellow">
+                  <strong>Spring Boot</strong>
+                  <span>REST APIs</span>
+                </div>
+                <div className="arch-node">
+                  <strong>MySQL</strong>
+                  <span>Database</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

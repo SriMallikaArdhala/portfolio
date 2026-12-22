@@ -1,38 +1,39 @@
-import { BookOpen, Code2, Cpu, Database, Layout, Wrench } from "lucide-react";
+import { Cloud, Code2, Database, Layout, Server } from "lucide-react";
 import { skillCategories } from "../data/portfolioData";
 
-const iconMap = {
-  code: Code2,
-  cpu: Cpu,
-  layout: Layout,
-  database: Database,
-  wrench: Wrench,
-  book: BookOpen,
+const categoryIcons = {
+  Programming: Code2,
+  Backend: Server,
+  Frontend: Layout,
+  Database: Database,
+  "Tools & Cloud": Cloud,
 };
 
 export default function Skills() {
   return (
-    <section className="section fade-section" id="skills">
+    <section className="section reveal" id="skills">
       <div className="container">
         <div className="section-head">
-          <span className="section-kicker">02. Technical Stack</span>
-          <h2 className="section-title">Technical Skills</h2>
+          <span className="section-kicker">02 / Technical Skills</span>
+          <h2 className="section-title">
+            Tools &amp; <span className="highlight-lime">Technologies</span> I Build With
+          </h2>
         </div>
 
-        <div className="skills-grid">
+        <div className="skills-bento">
           {skillCategories.map((group) => {
-            const Icon = iconMap[group.icon] || Code2;
+            const Icon = categoryIcons[group.category] || Code2;
             return (
-              <div className="card" key={group.category}>
-                <div className="skill-card-head">
-                  <div className="skill-icon-box">
+              <div className={`skill-card ${group.accent}`} key={group.category}>
+                <div className="skill-card-top">
+                  <h3>{group.category}</h3>
+                  <div className="skill-icon">
                     <Icon size={19} />
                   </div>
-                  <h3>{group.category}</h3>
                 </div>
-                <div className="skill-pills">
+                <div className="skill-tags">
                   {group.items.map((item) => (
-                    <span className="pill" key={item}>
+                    <span className="skill-pill" key={item}>
                       {item}
                     </span>
                   ))}
