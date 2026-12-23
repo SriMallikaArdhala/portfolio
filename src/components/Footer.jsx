@@ -11,7 +11,7 @@ export default function Footer() {
           <div>
             <h3 style={{ fontSize: "1.12rem" }}>{personalInfo.name}</h3>
             <p className="mono" style={{ fontSize: "0.8rem", color: "var(--primary)", marginTop: "2px" }}>
-              {personalInfo.title}
+              Full Stack Java Developer
             </p>
           </div>
 
@@ -21,6 +21,8 @@ export default function Footer() {
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
           </nav>
 
@@ -50,7 +52,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>Designed &amp; built by {personalInfo.name}.</p>
+          <p>Designed &amp; developed by {personalInfo.name}.</p>
           <p>© {year} {personalInfo.name}. All rights reserved.</p>
         </div>
       </div>

@@ -49,44 +49,42 @@ export default function Contact({ onNotice }) {
     } catch {
       setStatus({
         type: "error",
-        text: `Unable to send via endpoint. Please email directly at ${personalInfo.email}.`,
+        text: `Could not send via endpoint. Please email directly at ${personalInfo.email}.`,
       });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleInstagramClick = (e) => {
+  const handleInstagram = (e) => {
     if (!personalInfo.instagramUrl) {
       e.preventDefault();
       onNotice(
-        "Instagram profile URL is not configured yet. Add personalInfo.instagramUrl in src/data/portfolioData.js."
+        "Instagram profile URL is not configured yet. Set personalInfo.instagramUrl in src/data/portfolioData.js."
       );
     }
   };
 
   return (
-    <section className="section reveal" id="contact">
+    <section className="section section-alt reveal" id="contact">
       <div className="container">
         <div className="section-head">
-          <span className="section-kicker">06 / Contact</span>
+          <span className="section-kicker">07 / Contact</span>
           <h2 className="section-title">
-            Let&apos;s <span className="highlight-lime">Connect</span> &amp; Build
+            Let&apos;s <span className="accent-text">Connect</span>
           </h2>
         </div>
 
         <div className="contact-grid">
-          <div className="contact-panel">
-            <h3 style={{ fontSize: "1.3rem", marginBottom: "8px" }}>Direct Channels</h3>
+          <div className="card">
+            <h3 style={{ fontSize: "1.28rem", marginBottom: "8px" }}>Get In Touch</h3>
             <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>
-              Open to Full Stack Java Developer, Backend Developer, and Software Engineer roles.
+              Open to Full Stack Java Developer opportunities, technical discussions, and collaborations.
             </p>
 
             <div className="contact-links">
-              <a href={`mailto:${personalInfo.email}`} className="contact-link-row">
-                <span className="contact-icon">
-                  <Mail size={18} />
-                </span>
+              <a href={`mailto:${personalInfo.email}`} className="contact-row">
+                <Mail size={18} style={{ color: "var(--primary)" }} />
                 <span>{personalInfo.email}</span>
               </a>
 
@@ -94,11 +92,9 @@ export default function Contact({ onNotice }) {
                 href={personalInfo.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-link-row"
+                className="contact-row"
               >
-                <span className="contact-icon">
-                  <Linkedin size={18} />
-                </span>
+                <Linkedin size={18} style={{ color: "var(--primary)" }} />
                 <span>LinkedIn — sri-mallika-ardhala</span>
               </a>
 
@@ -106,11 +102,9 @@ export default function Contact({ onNotice }) {
                 href={personalInfo.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-link-row"
+                className="contact-row"
               >
-                <span className="contact-icon">
-                  <Github size={18} />
-                </span>
+                <Github size={18} style={{ color: "var(--primary)" }} />
                 <span>GitHub — SriMallikaArdhala</span>
               </a>
 
@@ -118,27 +112,23 @@ export default function Contact({ onNotice }) {
                 href={personalInfo.instagramUrl || "#contact"}
                 target={personalInfo.instagramUrl ? "_blank" : undefined}
                 rel={personalInfo.instagramUrl ? "noopener noreferrer" : undefined}
-                className="contact-link-row"
-                onClick={handleInstagramClick}
+                className="contact-row"
+                onClick={handleInstagram}
               >
-                <span className="contact-icon">
-                  <Instagram size={18} />
-                </span>
+                <Instagram size={18} style={{ color: "var(--secondary)" }} />
                 <span>
                   {personalInfo.instagramUrl ? "Instagram" : "Instagram (Configure URL)"}
                 </span>
               </a>
 
-              <div className="contact-link-row">
-                <span className="contact-icon">
-                  <MapPin size={18} />
-                </span>
+              <div className="contact-row">
+                <MapPin size={18} style={{ color: "var(--success)" }} />
                 <span>{personalInfo.location}</span>
               </div>
             </div>
           </div>
 
-          <form className="contact-panel" onSubmit={handleSubmit} noValidate>
+          <form className="card" onSubmit={handleSubmit} noValidate>
             <div className="form-group">
               <label htmlFor="name">Name</label>
               <input
@@ -171,7 +161,7 @@ export default function Contact({ onNotice }) {
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="Role / Technical Collaboration"
+                placeholder="Opportunity / Collaboration"
                 value={form.subject}
                 onChange={handleChange}
                 required

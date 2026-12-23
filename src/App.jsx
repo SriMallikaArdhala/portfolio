@@ -6,6 +6,7 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
+import Education from "./components/Education";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -16,15 +17,22 @@ const sectionIds = [
   "skills",
   "projects",
   "experience",
+  "education",
   "certifications",
   "contact",
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "light");
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme-v2", theme);
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,6 +58,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const staggerGroups = document.querySelectorAll(
+      ".skills-grid, .projects-grid, .cert-grid, .about-stats"
+    );
+    staggerGroups.forEach((group) => {
+      Array.from(group.children).forEach((child, idx) => {
+        child.classList.add("reveal");
+        child.style.transitionDelay = `${idx * 75}ms`;
+      });
+    });
+
     const els = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -60,7 +78,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -80,14 +98,42 @@ export default function App() {
         aria-hidden="true"
       />
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+      />
 
       <main>
-        <Hero />
+        <Hero onNotice={setNotice} />
+
+        <section className="terminal-strip" aria-label="Developer focus terminal">
+          <div className="container">
+            <div className="terminal-window">
+              <div className="term-line">
+                <span className="term-prompt">&gt;</span>
+                <span>Building ideas into applications...</span>
+              </div>
+              <div className="term-line">
+                <span className="term-prompt" style={{ color: "var(--secondary)" }}>&gt;</span>
+                <span>Learning Java &amp; Spring Boot...</span>
+              </div>
+              <div className="term-line">
+                <span className="term-prompt" style={{ color: "var(--success)" }}>&gt;</span>
+                <span>Exploring cloud technologies...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <About />
+        <div className="section-divider" aria-hidden="true" />
         <Skills />
+        <div className="section-divider" aria-hidden="true" />
         <Projects onNotice={setNotice} />
+        <div className="section-divider" aria-hidden="true" />
         <Experience />
+        <Education />
         <Certifications />
         <Contact onNotice={setNotice} />
       </main>
@@ -107,7 +153,7 @@ export default function App() {
 
       {notice && (
         <div className="toast" role="status" aria-live="polite">
-          <Info size={17} style={{ color: "var(--secondary)", flexShrink: 0 }} />
+          <Info size={17} style={{ color: "var(--primary)", flexShrink: 0 }} />
           <span>{notice}</span>
         </div>
       )}

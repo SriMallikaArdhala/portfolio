@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, Github, Linkedin, Menu, X } from "lucide-react";
+import { FileText, Github, Linkedin, Menu, Moon, Sun, X } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
 
 const navItems = [
@@ -8,19 +8,21 @@ const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({ activeSection }) {
+export default function Navbar({ activeSection, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="navbar">
       <div className="container nav-inner">
         <a href="#home" className="nav-logo">
-          <span className="logo-badge">{personalInfo.initials}</span>
+          <span className="logo-mark">{personalInfo.initials}</span>
           <span>
-            Mallika<span className="highlight-lime">.dev</span>
+            Mallika<span className="accent-text">.dev</span>
           </span>
         </a>
 
@@ -65,12 +67,22 @@ export default function Navbar({ activeSection }) {
               href={personalInfo.resumePdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-ghost btn-sm"
+              className="btn btn-outline btn-sm"
             >
               <FileText size={15} />
               <span>Resume</span>
             </a>
           )}
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
 
           <button
             type="button"

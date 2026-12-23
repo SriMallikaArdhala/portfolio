@@ -2,64 +2,58 @@ export const personalInfo = {
   name: "Sri Mallika Ardhala",
   initials: "SMA",
   logo: "Mallika.dev",
-  title: "Full Stack Java Developer",
+  title: "Full Stack Java Developer | Problem Solver | Continuous Learner",
   location: "Hyderabad, India",
   email: "ardhalamallika@gmail.com",
-  tagline: "Engineering resilient Java backends & expressive React interfaces.",
-  heroDescription:
-    "I design and build database-driven web applications, RESTful microservices with Java & Spring Boot, and responsive user experiences with React.js.",
-  summary:
-    "I'm an Information Technology graduate passionate about Full Stack Java Development. I have hands-on knowledge of Core Java, Spring Boot, Spring JDBC, Hibernate, SQL, React.js, and REST APIs. I enjoy building database-driven applications, developing scalable backend services, and creating responsive user interfaces.",
+  heroIntro:
+    "I'm an Information Technology graduate passionate about Java backend development, Spring Boot microservices, and modern React web interfaces. I enjoy turning real-world requirements into clean, database-driven applications.",
   githubUrl: "https://github.com/SriMallikaArdhala",
   linkedinUrl: "https://www.linkedin.com/in/sri-mallika-ardhala",
-  instagramUrl: "", // Optional: add your Instagram profile URL if you want it linked
+  instagramUrl: "", // Optional: configure your Instagram URL if you'd like it linked
   resumePdfUrl:
     "https://drive.google.com/file/d/1IOUDjoyblvikBqSYalnHG0SUxxrvA-NS/view?usp=drive_link",
-  contactFormEndpoint: "", // Configure Formspree or backend API endpoint to enable live submissions
+  contactFormEndpoint: "", // Configure Formspree or backend API endpoint for live submissions
 };
 
 export const aboutContent = {
-  intro:
-    "I'm a B.Tech graduate in Information Technology (CGPA 8.6/10) from Hyderabad with a strong focus on Full Stack Java Development.",
-  interests:
-    "My technical interests center on backend architecture, REST API integration, relational database design, and responsive frontend engineering.",
-  journey:
-    "Through practical training at Codegnan IT Solutions and hands-on project development, I have built full-stack and microservices-oriented applications using Java, Spring Boot, JDBC, Hibernate, React.js, and MySQL.",
-  goal:
-    "My career goal is to join an engineering team where I can contribute to production Java/Spring Boot backends and modern web interfaces while growing as a software engineer.",
+  paragraphs: [
+    "I'm a B.Tech graduate in Information Technology (CGPA: 8.6/10) from Hyderabad with a strong focus on Full Stack Java Development.",
+    "My core interests include Java backend engineering, REST API design, relational database management with SQL and MySQL, and building responsive user interfaces in React.js.",
+    "Through practical training at Codegnan IT Solutions and hands-on project development, I have worked across the stack with Java, Spring Boot, Spring JDBC, Hibernate, React.js, and cloud/DevOps tools.",
+  ],
   highlights: [
-    { value: "8.6", suffix: "/10", label: "B.Tech IT CGPA" },
-    { value: "2022–26", suffix: "", label: "Engineering Degree" },
-    { value: "2", suffix: "+", label: "Core Java Projects" },
-    { value: "3", suffix: "", label: "Credentials & ACM" },
+    { label: "Degree", value: "B.Tech IT" },
+    { label: "CGPA", value: "8.6 / 10" },
+    { label: "Focus", value: "Java & Spring Boot" },
+    { label: "Location", value: "Hyderabad, IN" },
   ],
 };
 
 export const skillCategories = [
   {
-    category: "Programming",
-    accent: "lime",
-    items: ["Java", "JavaScript", "SQL"],
+    category: "Languages",
+    color: "#FF4D4D",
+    items: ["Java", "JavaScript", "Python", "SQL"],
   },
   {
-    category: "Backend",
-    accent: "yellow",
-    items: ["Spring Boot", "Spring JDBC", "Hibernate", "REST APIs", "Microservices"],
+    category: "Backend & AI",
+    color: "#FF9233",
+    items: ["Spring Boot", "Spring JDBC", "Hibernate", "Spring AI"],
   },
   {
     category: "Frontend",
-    accent: "lime",
-    items: ["HTML", "CSS", "Bootstrap", "React.js"],
+    color: "#36CFC9",
+    items: ["React.js", "HTML", "CSS"],
   },
   {
     category: "Database",
-    accent: "yellow",
-    items: ["MySQL", "MongoDB"],
+    color: "#52D273",
+    items: ["MySQL"],
   },
   {
-    category: "Tools & Cloud",
-    accent: "lime",
-    items: ["Git", "GitHub", "AWS", "Docker", "Jira"],
+    category: "Cloud, DevOps & Tools",
+    color: "#A66BFF",
+    items: ["AWS", "Docker", "Git", "GitHub", "Jenkins", "Jira"],
   },
 ];
 
@@ -67,14 +61,14 @@ export const projects = [
   {
     id: "ecommerce-web-app",
     number: "01",
-    variant: "lime",
+    accentGradient: "linear-gradient(135deg, #FF4D4D, #FF9233, #FFE14D)",
     title: "E-Commerce Web Application",
     role: "Full Stack Developer",
     duration: "January 2026 – March 2026",
     description:
       "Developed a responsive e-commerce web application with frontend and backend integration to manage products, customers and orders.",
     overview:
-      "A full-stack e-commerce platform built to connect a responsive React.js storefront with a Java and Spring Boot backend and MySQL persistence.",
+      "A full-stack e-commerce platform connecting a responsive React.js storefront with a Java and Spring Boot backend and MySQL persistence.",
     contributions: [
       "Developed responsive user interfaces for product listings, product details and shopping cart pages using React.js.",
       "Implemented backend functionalities using Java and Spring Boot.",
@@ -96,7 +90,7 @@ export const projects = [
       "CSS",
       "JavaScript",
       "MySQL",
-      "JDBC",
+      "Spring JDBC",
     ],
     githubUrl: "",
     liveUrl: "",
@@ -104,7 +98,7 @@ export const projects = [
   {
     id: "payment-integration-system",
     number: "02",
-    variant: "yellow",
+    accentGradient: "linear-gradient(135deg, #36CFC9, #438BFF, #A66BFF, #F05BCB)",
     title: "Payment Integration System",
     role: "Backend Developer",
     duration: "August 2026 – October 2026",
@@ -129,7 +123,6 @@ export const projects = [
       "REST APIs",
       "PayPal API",
       "MySQL",
-      "Maven",
       "GitHub",
     ],
     githubUrl: "",
@@ -137,13 +130,11 @@ export const projects = [
   },
 ];
 
-export const timelineItems = [
+export const experience = [
   {
-    kind: "Practical Training Experience",
-    title: "Java Full Stack Trainee",
-    organization: "Codegnan IT Solutions",
-    period: "Practical Training",
-    accent: "lime",
+    company: "Codegnan IT Solutions",
+    type: "Practical Training Experience",
+    role: "Java Full Stack Trainee",
     details: [
       "Gained practical knowledge of Java, OOP, Collections and SQL.",
       "Practiced developing REST APIs and database-driven applications using Java, Spring Boot and MySQL.",
@@ -151,16 +142,14 @@ export const timelineItems = [
       "Used Git and GitHub for project development.",
     ],
   },
+];
+
+export const education = [
   {
-    kind: "Education",
-    title: "Bachelor of Technology (B.Tech) — Information Technology",
-    organization: "CGPA: 8.6 / 10",
-    period: "October 2022 – June 2026",
-    accent: "yellow",
-    details: [
-      "Focused on Core Java, Object-Oriented Programming, DBMS, Data Structures, and Software Development Life Cycle.",
-      "Participated in organizing technical and non-technical college events as an ACM Student Member.",
-    ],
+    degree: "Bachelor of Technology (B.Tech)",
+    branch: "Information Technology",
+    cgpa: "8.6 / 10",
+    duration: "October 2022 – June 2026",
   },
 ];
 
@@ -169,6 +158,7 @@ export const certifications = [
     title: "Programming in Java",
     issuer: "NPTEL",
     type: "Certification",
+    color: "#FF9233",
     description: "Completed coursework and assessment in Core Java programming fundamentals.",
     link: "",
   },
@@ -176,6 +166,7 @@ export const certifications = [
     title: "SQL and Relational Databases",
     issuer: "IBM",
     type: "Certification",
+    color: "#36CFC9",
     description: "Completed relational database concepts, SQL querying, and schema fundamentals.",
     link: "",
   },
@@ -183,6 +174,7 @@ export const certifications = [
     title: "ACM Student Member",
     issuer: "Association for Computing Machinery",
     type: "Achievement & Membership",
+    color: "#A66BFF",
     description: "Participated in organizing technical and non-technical college events.",
     link: "",
   },
