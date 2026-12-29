@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { Download, Menu, X } from "lucide-react";
-import { personalInfo } from "../data/portfolioData";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
@@ -19,8 +18,9 @@ export default function Navbar({ activeSection }) {
     <header className="navbar">
       <div className="container nav-inner">
         <a href="#home" className="nav-brand">
-          <span className="brand-monogram">{personalInfo.initials}</span>
+          <span className="brand-monogram">SM</span>
           <span>Sri Mallika</span>
+          <span className="brand-sep" aria-hidden="true" />
         </a>
 
         <nav className={`nav-links ${menuOpen ? "open" : ""}`} aria-label="Primary Navigation">
@@ -37,20 +37,14 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         <div className="nav-actions">
-          <a
-            href={personalInfo.resumePdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-apricot btn-sm"
-          >
-            <Download size={14} />
-            <span>Resume</span>
+          <a href="#contact" className="btn btn-apricot btn-sm">
+            <span>Let&apos;s Connect</span>
+            <ArrowRight size={14} />
           </a>
 
           <button
             type="button"
             className="menu-btn"
-            style={{ display: undefined }}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
