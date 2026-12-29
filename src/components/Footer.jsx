@@ -9,9 +9,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <h3 style={{ fontSize: "1.12rem" }}>{personalInfo.name}</h3>
-            <p className="mono" style={{ fontSize: "0.8rem", color: "var(--primary)", marginTop: "2px" }}>
-              Full Stack Java Developer
+            <h3 style={{ fontSize: "1.25rem", color: "var(--warm-white)" }}>{personalInfo.name}</h3>
+            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--sage)", marginTop: "4px" }}>
+              Java Full Stack Developer • 2026 B.Tech IT Graduate
             </p>
           </div>
 
@@ -19,40 +19,43 @@ export default function Footer() {
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#certifications">Certifications</a>
+            <a href="#projects">Projects</a>
+            <a href="#achievements">Achievements</a>
             <a href="#contact">Contact</a>
           </nav>
 
-          <div className="nav-actions">
+          <div style={{ display: "flex", gap: "10px" }}>
             <a
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="icon-btn"
+              className="btn btn-outline-light btn-sm"
               aria-label="GitHub"
             >
-              <Github size={16} />
+              <Github size={15} />
             </a>
             <a
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="icon-btn"
+              className="btn btn-outline-light btn-sm"
               aria-label="LinkedIn"
             >
-              <Linkedin size={16} />
+              <Linkedin size={15} />
             </a>
-            <a href={`mailto:${personalInfo.email}`} className="icon-btn" aria-label="Email">
-              <Mail size={16} />
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="btn btn-outline-light btn-sm"
+              aria-label="Email"
+            >
+              <Mail size={15} />
             </a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>Designed &amp; developed by {personalInfo.name}.</p>
+          <p>Editorial Engineering Portfolio — {personalInfo.location}</p>
           <p>© {year} {personalInfo.name}. All rights reserved.</p>
         </div>
       </div>

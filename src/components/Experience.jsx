@@ -1,39 +1,34 @@
-import { Briefcase } from "lucide-react";
-import { experience } from "../data/portfolioData";
+import { internships } from "../data/portfolioData";
 
 export default function Experience() {
   return (
-    <section className="section reveal" id="experience">
+    <section className="section surface-linen reveal" id="experience">
       <div className="container">
-        <div className="section-head">
-          <span className="section-kicker">04 / Experience &amp; Training</span>
-          <h2 className="section-title">
-            Practical <span className="accent-text">Experience</span>
-          </h2>
+        <div className="section-header">
+          <span className="section-index">03</span>
+          <div>
+            <span className="section-kicker">AICTE Virtual Internships</span>
+            <h2 className="section-title">Internship Experience</h2>
+          </div>
         </div>
 
-        <div className="timeline-box">
-          <span className="timeline-dot" aria-hidden="true" />
-          {experience.map((item) => (
-            <article className="card" key={item.company}>
-              <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "10px", marginBottom: "12px" }}>
-                <div>
-                  <span className="mono" style={{ fontSize: "0.78rem", color: "var(--success)" }}>
-                    {item.type}
-                  </span>
-                  <h3 style={{ fontSize: "1.28rem", marginTop: "4px" }}>{item.company}</h3>
-                  <p style={{ color: "var(--primary)", fontSize: "0.94rem", fontWeight: 500, marginTop: "2px" }}>
-                    <Briefcase size={14} style={{ display: "inline", verticalAlign: "middle", marginRight: "6px" }} />
-                    {item.role}
-                  </p>
-                </div>
+        <div className="timeline-list">
+          {internships.map((item) => (
+            <article className="exp-entry" key={item.role}>
+              <div className="exp-meta">
+                <div className="exp-year">{item.period}</div>
+                <span className="exp-grade">{item.grade}</span>
               </div>
 
-              <ul className="bullet-list">
-                {item.details.map((detail, idx) => (
-                  <li key={idx}>{detail}</li>
-                ))}
-              </ul>
+              <div>
+                <h3 style={{ fontSize: "1.45rem" }}>{item.role}</h3>
+                <p className="exp-org">{item.organization}</p>
+                <ul className="clean-bullets">
+                  {item.details.map((d, idx) => (
+                    <li key={idx}>{d}</li>
+                  ))}
+                </ul>
+              </div>
             </article>
           ))}
         </div>

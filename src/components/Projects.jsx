@@ -1,231 +1,308 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { ArrowUpRight, Eye, Github, X } from "lucide-react";
-import { personalInfo, projects } from "../data/portfolioData";
+import { useState } from "react";
+import { ArrowUpRight, ChevronDown, ChevronUp, GitBranch } from "lucide-react";
+import { additionalRepositories, projects } from "../data/portfolioData";
 
-function ProjectPreview({ project }) {
-  if (project.id === "ecommerce-web-app") {
+function ProjectDiagram({ id }) {
+  if (id === "blockchain-smart-nft") {
     return (
-      <svg viewBox="0 0 420 210" width="100%" role="img" aria-label="E-Commerce Web Application preview">
-        <rect x="8" y="8" width="404" height="194" rx="12" fill="#181822" stroke="#2f2f40" />
-        <rect x="24" y="26" width="168" height="158" rx="10" fill="#22222d" stroke="#FF4D4D" strokeOpacity="0.6" />
-        <text x="38" y="48" fill="#FF9233" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          REACT.JS UI
+      <svg viewBox="0 0 460 240" width="100%" role="img" aria-label="Lightweight Blockchain and Smart NFT security architecture diagram">
+        <rect x="10" y="10" width="440" height="220" fill="#182522" stroke="#B9C58A" strokeOpacity="0.35" />
+        <rect x="24" y="34" width="118" height="72" fill="#252B28" stroke="#D16B4D" />
+        <text x="36" y="60" fill="#F7F5EF" fontSize="11" fontFamily="JetBrains Mono, monospace">IoT Traffic</text>
+        <text x="36" y="80" fill="#B9C58A" fontSize="10">Network Nodes</text>
+
+        <line x1="142" y1="70" x2="172" y2="70" stroke="#D16B4D" strokeWidth="1.5" />
+        <rect x="172" y="34" width="122" height="72" fill="#252B28" stroke="#B9C58A" />
+        <text x="184" y="60" fill="#F7F5EF" fontSize="11" fontFamily="JetBrains Mono, monospace">Cryptography</text>
+        <text x="184" y="80" fill="#B9C58A" fontSize="10">Encryption &amp; Sign</text>
+
+        <line x1="294" y1="70" x2="322" y2="70" stroke="#D16B4D" strokeWidth="1.5" />
+        <rect x="322" y="34" width="114" height="72" fill="#252B28" stroke="#D16B4D" />
+        <text x="332" y="60" fill="#F7F5EF" fontSize="11" fontFamily="JetBrains Mono, monospace">Smart NFT</text>
+        <text x="332" y="80" fill="#B9C58A" fontSize="10">Node Identity</text>
+
+        <rect x="24" y="136" width="412" height="72" fill="#121C1A" stroke="#B9C58A" strokeOpacity="0.5" />
+        <text x="38" y="164" fill="#D16B4D" fontSize="11" fontFamily="JetBrains Mono, monospace">
+          LIGHTWEIGHT BLOCKCHAIN LEDGER
         </text>
-        <rect x="38" y="62" width="140" height="32" rx="6" fill="#15151d" />
-        <text x="48" y="82" fill="#fff" fontSize="10">Product Catalog</text>
-        <rect x="38" y="102" width="140" height="32" rx="6" fill="#15151d" />
-        <text x="48" y="122" fill="#fff" fontSize="10">Shopping Cart</text>
-        <rect x="38" y="142" width="140" height="28" rx="6" fill="#FFE14D" fillOpacity="0.16" />
-        <text x="48" y="160" fill="#FFE14D" fontSize="10" fontFamily="JetBrains Mono, monospace">
-          REST APIs →
+        <text x="38" y="186" fill="#D6E5DE" fontSize="10.5">
+          Tamper-Resistant Verification • Access Control • ICACTEA 2026 Scopus Publication
         </text>
-        <rect x="218" y="26" width="178" height="72" rx="10" fill="#22222d" stroke="#52D273" strokeOpacity="0.6" />
-        <text x="232" y="48" fill="#52D273" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          SPRING BOOT
+      </svg>
+    );
+  }
+
+  if (id === "vendorguard") {
+    return (
+      <svg viewBox="0 0 460 220" width="100%" role="img" aria-label="VendorGuard contract lifecycle workflow diagram">
+        <rect x="10" y="10" width="440" height="200" fill="#F7F5EF" stroke="#252B28" strokeOpacity="0.2" />
+        <rect x="24" y="34" width="92" height="68" fill="#E8E5DC" stroke="#182522" />
+        <text x="34" y="62" fill="#182522" fontSize="10.5" fontFamily="JetBrains Mono, monospace">01. Onboard</text>
+        <text x="34" y="80" fill="#252B28" fontSize="9.5">Vendor KYC</text>
+
+        <rect x="132" y="34" width="92" height="68" fill="#E8E5DC" stroke="#182522" />
+        <text x="142" y="62" fill="#182522" fontSize="10.5" fontFamily="JetBrains Mono, monospace">02. Create</text>
+        <text x="142" y="80" fill="#252B28" fontSize="9.5">Versions &amp; Docs</text>
+
+        <rect x="240" y="34" width="92" height="68" fill="#D6E5DE" stroke="#182522" />
+        <text x="250" y="62" fill="#182522" fontSize="10.5" fontFamily="JetBrains Mono, monospace">03. Track</text>
+        <text x="250" y="80" fill="#252B28" fontSize="9.5">Admin / Vendor</text>
+
+        <rect x="348" y="34" width="88" height="68" fill="#182522" stroke="#D16B4D" />
+        <text x="358" y="62" fill="#F7F5EF" fontSize="10.5" fontFamily="JetBrains Mono, monospace">04. Alert</text>
+        <text x="358" y="80" fill="#D16B4D" fontSize="9.5">Expiry Notice</text>
+
+        <rect x="24" y="124" width="412" height="64" fill="#182522" />
+        <text x="38" y="152" fill="#B9C58A" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+          SPRING BOOT REST APIs + NORMALIZED MYSQL SCHEMA
         </text>
-        <text x="232" y="70" fill="#b4b4c7" fontSize="10">Auth • Orders • Products</text>
-        <rect x="218" y="112" width="178" height="72" rx="10" fill="#22222d" stroke="#36CFC9" strokeOpacity="0.6" />
-        <text x="232" y="134" fill="#36CFC9" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          MYSQL + JDBC
+        <text x="38" y="172" fill="#F7F5EF" fontSize="10">
+          Role-Based Dashboards • Contract Lifecycle Persistence
         </text>
-        <text x="232" y="156" fill="#b4b4c7" fontSize="10">Relational Persistence</text>
+      </svg>
+    );
+  }
+
+  if (id === "blood-parameter-analysis") {
+    return (
+      <svg viewBox="0 0 380 150" width="100%" role="img" aria-label="Blood parameter analysis ML pipeline diagram">
+        <rect x="8" y="8" width="364" height="134" fill="#E8E5DC" stroke="#252B28" strokeOpacity="0.2" />
+        <rect x="22" y="30" width="100" height="90" fill="#F7F5EF" stroke="#182522" />
+        <text x="32" y="58" fill="#182522" fontSize="10" fontFamily="JetBrains Mono, monospace">Blood Report</text>
+        <text x="32" y="78" fill="#252B28" fontSize="9.5">Parameters</text>
+        <text x="32" y="96" fill="#D16B4D" fontSize="9">Pandas / NumPy</text>
+
+        <rect x="140" y="30" width="100" height="90" fill="#182522" />
+        <text x="150" y="58" fill="#B9C58A" fontSize="10" fontFamily="JetBrains Mono, monospace">ML Classifier</text>
+        <text x="150" y="78" fill="#F7F5EF" fontSize="9.5">Preprocessing &amp;</text>
+        <text x="150" y="96" fill="#F7F5EF" fontSize="9.5">Model Training</text>
+
+        <rect x="258" y="30" width="100" height="90" fill="#D6E5DE" stroke="#182522" />
+        <text x="268" y="58" fill="#182522" fontSize="10" fontFamily="JetBrains Mono, monospace">MySQL Store</text>
+        <text x="268" y="78" fill="#252B28" fontSize="9.5">Patient Data</text>
+        <text x="268" y="96" fill="#252B28" fontSize="9.5">&amp; Retrieval</text>
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 420 210" width="100%" role="img" aria-label="Payment Integration System preview">
-      <rect x="8" y="8" width="404" height="194" rx="12" fill="#181822" stroke="#2f2f40" />
-      <rect x="24" y="30" width="112" height="150" rx="10" fill="#22222d" stroke="#36CFC9" strokeOpacity="0.6" />
-      <text x="34" y="54" fill="#36CFC9" fontSize="10" fontFamily="JetBrains Mono, monospace">PAYMENT SVC</text>
-      <text x="34" y="78" fill="#fff" fontSize="10">Spring Boot</text>
-      <text x="34" y="98" fill="#b4b4c7" fontSize="10">Microservice</text>
+    <svg viewBox="0 0 380 140" width="100%" role="img" aria-label={`${id} architecture diagram`}>
+      <rect x="8" y="8" width="364" height="124" fill="#E8E5DC" stroke="#252B28" strokeOpacity="0.2" />
+      <rect x="24" y="28" width="102" height="84" fill="#F7F5EF" stroke="#182522" />
+      <text x="34" y="58" fill="#182522" fontSize="10" fontFamily="JetBrains Mono, monospace">Client UI</text>
+      <text x="34" y="78" fill="#252B28" fontSize="9.5">Role Views</text>
 
-      <rect x="154" y="30" width="112" height="150" rx="10" fill="#22222d" stroke="#A66BFF" strokeOpacity="0.6" />
-      <text x="164" y="54" fill="#A66BFF" fontSize="10" fontFamily="JetBrains Mono, monospace">PAYPAL API</text>
-      <text x="164" y="78" fill="#fff" fontSize="10">Provider Bridge</text>
-      <text x="164" y="98" fill="#b4b4c7" fontSize="10">REST Calls</text>
+      <rect x="140" y="28" width="102" height="84" fill="#182522" />
+      <text x="150" y="58" fill="#B9C58A" fontSize="10" fontFamily="JetBrains Mono, monospace">Java Layer</text>
+      <text x="150" y="78" fill="#F7F5EF" fontSize="9.5">Business Logic</text>
 
-      <rect x="284" y="30" width="112" height="150" rx="10" fill="#22222d" stroke="#F05BCB" strokeOpacity="0.6" />
-      <text x="294" y="54" fill="#F05BCB" fontSize="10" fontFamily="JetBrains Mono, monospace">MYSQL DB</text>
-      <text x="294" y="78" fill="#fff" fontSize="10">Transactions</text>
-      <text x="294" y="98" fill="#b4b4c7" fontSize="10">Audit Records</text>
+      <rect x="256" y="28" width="100" height="84" fill="#D6E5DE" stroke="#182522" />
+      <text x="266" y="58" fill="#182522" fontSize="10" fontFamily="JetBrains Mono, monospace">MySQL DB</text>
+      <text x="266" y="78" fill="#252B28" fontSize="9.5">Transactions</text>
     </svg>
   );
 }
 
-export default function Projects({ onNotice }) {
-  const [selected, setSelected] = useState(null);
+export default function Projects() {
+  const [expanded, setExpanded] = useState({});
 
-  useEffect(() => {
-    if (!selected) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setSelected(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
-
-  const handleGitHub = (e, project) => {
-    if (!project.githubUrl) {
-      e.preventDefault();
-      onNotice(
-        `Repository link for "${project.title}" is not yet configured. Visit ${personalInfo.githubUrl} for Sri Mallika's GitHub.`
-      );
-    }
+  const toggleCaseStudy = (id) => {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const featured = projects.filter((p) => p.featured);
+  const secondary = projects.filter((p) => !p.featured);
+
   return (
-    <section className="section section-alt reveal" id="projects">
+    <section className="section surface-mist reveal" id="projects">
       <div className="container">
-        <div className="section-head">
-          <span className="section-kicker">03 / Projects</span>
-          <h2 className="section-title">
-            Featured <span className="accent-text">Projects</span>
-          </h2>
+        <div className="section-header">
+          <span className="section-index">04</span>
+          <div>
+            <span className="section-kicker">Case-Study Archive</span>
+            <h2 className="section-title">Selected Projects &amp; Research</h2>
+          </div>
         </div>
 
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.id}>
-              <div>
-                <div className="project-preview">
-                  <ProjectPreview project={project} />
-                </div>
-
-                <div className="project-meta">
-                  <span style={{ color: "var(--primary)", fontWeight: 600 }}>
-                    PROJECT {project.number} • {project.role}
+        <div className="projects-archive">
+          {featured.map((project, idx) => {
+            const isLight = idx % 2 === 1;
+            const isOpen = Boolean(expanded[project.id]);
+            return (
+              <article
+                key={project.id}
+                className={`featured-project ${isLight ? "light-variant" : ""}`}
+              >
+                <div>
+                  <span className="project-kicker">
+                    {project.number} • {project.category} • {project.year}
                   </span>
-                  <span style={{ color: "var(--muted)" }}>{project.duration}</span>
+                  <h3 style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)", marginBottom: "14px" }}>
+                    {project.title}
+                  </h3>
+                  <p style={{ opacity: 0.88, marginBottom: "16px" }}>{project.summary}</p>
+
+                  <div className="project-tech-row">
+                    {project.technologies.map((tech) => (
+                      <span className="tech-chip" key={tech}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "22px" }}>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${isLight ? "btn-pine" : "btn-terracotta"}`}
+                      onClick={() => toggleCaseStudy(project.id)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>{isOpen ? "Hide Case Study" : "Read Case Study"}</span>
+                      {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    </button>
+
+                    {project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`btn btn-sm ${isLight ? "btn-outline-dark" : "btn-outline-light"}`}
+                      >
+                        <span>Repository</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    )}
+                  </div>
+
+                  {isOpen && (
+                    <div className="case-study-drawer">
+                      <div>
+                        <strong className="mono" style={{ fontSize: "0.78rem" }}>PROBLEM STATEMENT:</strong>
+                        <p>{project.problem}</p>
+                      </div>
+                      <div>
+                        <strong className="mono" style={{ fontSize: "0.78rem" }}>KEY FEATURES:</strong>
+                        <ul className="clean-bullets" style={{ marginTop: "6px" }}>
+                          {project.features.map((f, i) => (
+                            <li key={i}>{f}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <strong className="mono" style={{ fontSize: "0.78rem" }}>MY CONTRIBUTION:</strong>
+                        <p>{project.contribution}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <h3>{project.title}</h3>
-                <p className="project-desc">{project.description}</p>
+                <div className="project-diagram-box">
+                  <ProjectDiagram id={project.id} />
+                </div>
+              </article>
+            );
+          })}
 
-                <div className="pill-list">
-                  {project.technologies.map((tech) => (
-                    <span className="skill-pill" key={tech}>
-                      {tech}
+          <div className="project-grid-secondary">
+            {secondary.map((project) => {
+              const isOpen = Boolean(expanded[project.id]);
+              return (
+                <article className="project-row-card" key={project.id}>
+                  <div>
+                    <div className="project-diagram-box" style={{ marginBottom: "18px", padding: "12px" }}>
+                      <ProjectDiagram id={project.id} />
+                    </div>
+                    <span className="project-kicker">
+                      {project.number} • {project.category} • {project.year}
                     </span>
-                  ))}
-                </div>
-              </div>
+                    <h3 style={{ fontSize: "1.32rem", marginBottom: "10px" }}>{project.title}</h3>
+                    <p style={{ fontSize: "0.94rem", color: "rgba(37,43,40,0.85)" }}>
+                      {project.summary}
+                    </p>
+                    <div className="project-tech-row">
+                      {project.technologies.map((tech) => (
+                        <span className="tech-chip" key={tech}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-              <div className="project-actions">
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => setSelected(project)}
-                >
-                  <Eye size={15} />
-                  <span>Project Details</span>
-                </button>
+                  <div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                      <button
+                        type="button"
+                        className="btn btn-pine btn-sm"
+                        onClick={() => toggleCaseStudy(project.id)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{isOpen ? "Hide Details" : "Case Study"}</span>
+                        {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                      </button>
 
-                <a
-                  href={project.githubUrl || personalInfo.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-yellow btn-sm"
-                  onClick={(e) => handleGitHub(e, project)}
-                >
-                  <Github size={15} />
-                  <span>{project.githubUrl ? "GitHub" : "GitHub Profile"}</span>
-                </a>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-outline-dark btn-sm"
+                        >
+                          <span>Source Repo</span>
+                          <ArrowUpRight size={15} />
+                        </a>
+                      )}
+                    </div>
 
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline btn-sm"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                    {isOpen && (
+                      <div className="case-study-drawer">
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.75rem" }}>PROBLEM:</strong>
+                          <p>{project.problem}</p>
+                        </div>
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.75rem" }}>FEATURES:</strong>
+                          <ul className="clean-bullets" style={{ marginTop: "6px" }}>
+                            {project.features.map((f, i) => (
+                              <li key={i}>{f}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.75rem" }}>CONTRIBUTION:</strong>
+                          <p>{project.contribution}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="repo-strip">
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <GitBranch size={18} style={{ color: "var(--pine)" }} />
+            <span className="mono" style={{ fontSize: "0.82rem", fontWeight: 500 }}>
+              Additional GitHub Repositories:
+            </span>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+            {additionalRepositories.map((repo) => (
+              <a
+                key={repo.name}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-dark btn-sm"
+              >
+                <span>{repo.name}</span>
+                <ArrowUpRight size={14} />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
-
-      {selected &&
-        createPortal(
-          <div
-            className="modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-            onClick={() => setSelected(null)}
-          >
-            <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-              <button
-                type="button"
-                className="icon-btn modal-close"
-                aria-label="Close project details"
-                onClick={() => setSelected(null)}
-              >
-                <X size={18} />
-              </button>
-
-              <span className="mono" style={{ fontSize: "0.78rem", color: "var(--r-cyan)" }}>
-                PROJECT {selected.number} • {selected.role}
-              </span>
-              <h3 id="modal-title" style={{ fontSize: "1.5rem", marginTop: "6px" }}>
-                {selected.title}
-              </h3>
-              <p className="mono" style={{ fontSize: "0.8rem", color: "var(--muted)", marginTop: "4px" }}>
-                {selected.duration}
-              </p>
-
-              <div className="modal-block">
-                <h4>Overview</h4>
-                <p>{selected.overview}</p>
-              </div>
-
-              {selected.architectureExplanation && (
-                <div className="modal-block">
-                  <h4>Architecture</h4>
-                  <p>{selected.architectureExplanation}</p>
-                </div>
-              )}
-
-              <div className="modal-block">
-                <h4>My Contributions</h4>
-                <ul>
-                  {selected.contributions.map((c, idx) => (
-                    <li key={idx}>{c}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {selected.keyFunctionalities && (
-                <div className="modal-block">
-                  <h4>Key Functionalities</h4>
-                  <ul>
-                    {selected.keyFunctionalities.map((k, idx) => (
-                      <li key={idx}>{k}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="modal-block">
-                <h4>Technologies</h4>
-                <div className="pill-list">
-                  {selected.technologies.map((tech) => (
-                    <span className="skill-pill" key={tech}>
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
     </section>
   );
 }
