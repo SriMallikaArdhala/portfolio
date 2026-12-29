@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Github, Linkedin, Mail, Mouse } from "lucide-react";
+import { ArrowRight, Code2, Download, Github, Linkedin, Mail, Mouse } from "lucide-react";
 import { motion } from "framer-motion";
 import { personalInfo } from "../data/portfolioData";
 import profileImg from "../assets/profile.jpg";
@@ -6,20 +6,37 @@ import MagneticButton from "./MagneticButton";
 
 const ease = [0.22, 1, 0.36, 1];
 
-const nameWords = [
-  { text: "SRI", accent: true, delay: 0.1 },
-  { text: "MALLIKA", accent: true, delay: 0.24 },
-  { text: "ARDHALA", accent: false, delay: 0.38 },
+const nameLine1 = [
+  { text: "SRI", delay: 0.08 },
+  { text: "MALLIKA", delay: 0.22 },
 ];
+const nameLine2 = [{ text: "ARDHALA", delay: 0.36 }];
 
 const domainWords = ["JAVA", "FULL", "STACK", "DEVELOPER"];
 
 export default function Hero() {
   return (
     <section className="hero-minimal" id="home">
+      {/* Subtle Low-Opacity Blurred Code Editor in Background */}
+      <div className="hero-bg-editor" aria-hidden="true">
+        <div className="hero-bg-editor-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+        <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
+          {`public class Application {
+  public static void main(String[] args) {
+    SpringApplication.run(Application.class, args);
+    System.out.println("Building Reliable Software");
+  }
+}`}
+        </pre>
+      </div>
+
       <div className="container">
         <div className="hero-minimal-grid">
-          {/* Left Column: Identity */}
+          {/* Left Side — Oversized Editorial Typography */}
           <div>
             <motion.p
               className="hero-eyebrow"
@@ -27,68 +44,75 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease }}
             >
-              Portfolio • {personalInfo.location}
+              PORTFOLIO &nbsp;•&nbsp; DEVELOPER &nbsp;•&nbsp; INNOVATOR
             </motion.p>
 
-            {/* Special Name Reveal: blur -> sharp + vertical clip-path + upward settle + single peach light sweep */}
             <div className="hero-name-wrap">
               <h1 className="hero-name-main hero-name-sweep" aria-label="SRI MALLIKA ARDHALA">
-                {nameWords.map((word) => (
-                  <span className="hero-word-clip" key={word.text}>
-                    <motion.span
-                      className={word.accent ? "hero-word-peach" : "hero-word-cream"}
-                      style={{ display: "inline-block" }}
-                      initial={{
-                        y: "105%",
-                        opacity: 0,
-                        filter: "blur(10px)",
-                      }}
-                      animate={{
-                        y: "0%",
-                        opacity: 1,
-                        filter: "blur(0px)",
-                      }}
-                      transition={{
-                        duration: 0.65,
-                        delay: word.delay,
-                        ease,
-                      }}
-                    >
-                      {word.text}
-                    </motion.span>
-                  </span>
-                ))}
+                <span style={{ display: "block" }}>
+                  {nameLine1.map((word) => (
+                    <span className="hero-word-clip" key={word.text}>
+                      <motion.span
+                        className="hero-word-peach"
+                        style={{ display: "inline-block" }}
+                        initial={{ y: "105%", opacity: 0, filter: "blur(8px)" }}
+                        animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                        transition={{ duration: 0.65, delay: word.delay, ease }}
+                      >
+                        {word.text}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
+                <span style={{ display: "block" }}>
+                  {nameLine2.map((word) => (
+                    <span className="hero-word-clip" key={word.text}>
+                      <motion.span
+                        className="hero-word-cream"
+                        style={{ display: "inline-block" }}
+                        initial={{ y: "105%", opacity: 0, filter: "blur(8px)" }}
+                        animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                        transition={{ duration: 0.65, delay: word.delay, ease }}
+                      >
+                        {word.text}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
               </h1>
             </div>
 
-            {/* Domain: staggered word animation + left-to-right thin underline */}
+            <motion.div
+              className="hero-domain-line"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.65, delay: 0.55, ease }}
+            />
+
             <div className="hero-domain-wrap">
-              <p className="hero-domain-text" aria-label="JAVA FULL STACK DEVELOPER">
-                {domainWords.map((word, idx) => (
-                  <motion.span
-                    key={word}
-                    style={{ display: "inline-block", marginRight: "0.5em" }}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.58 + idx * 0.08, ease }}
-                  >
-                    {word}
-                  </motion.span>
-                ))}
-              </p>
-              <motion.div
-                className="hero-domain-line"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, delay: 0.85, ease }}
-              />
+              <div className="hero-domain-pill">
+                <Code2 size={16} style={{ color: "var(--peach)" }} />
+                <p className="hero-domain-text" aria-label="JAVA FULL STACK DEVELOPER">
+                  {domainWords.map((word, idx) => (
+                    <motion.span
+                      key={word}
+                      style={{ display: "inline-block", marginRight: idx < domainWords.length - 1 ? "0.45em" : 0 }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.58 + idx * 0.08, ease }}
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </p>
+              </div>
             </div>
 
             <motion.p
               className="hero-minimal-desc"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.9, ease }}
+              transition={{ duration: 0.55, delay: 0.85, ease }}
             >
               Building reliable applications and meaningful digital experiences through Java and
               full-stack development.
@@ -98,7 +122,7 @@ export default function Hero() {
               className="hero-minimal-cta"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 1.0, ease }}
+              transition={{ duration: 0.55, delay: 0.95, ease }}
             >
               <MagneticButton href="#projects" className="btn btn-apricot">
                 <span>View My Work</span>
@@ -107,6 +131,7 @@ export default function Hero() {
 
               <MagneticButton href="#contact" className="btn btn-lavender-outline">
                 <span>Let&apos;s Connect</span>
+                <ArrowRight size={16} />
               </MagneticButton>
             </motion.div>
 
@@ -114,7 +139,7 @@ export default function Hero() {
               className="hero-links-row"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 1.1 }}
+              transition={{ duration: 0.55, delay: 1.05 }}
             >
               <a href={personalInfo.githubUrl} target="_blank" rel="noopener noreferrer">
                 <Github size={15} />
@@ -146,24 +171,32 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Right Column: Blended Portrait close to Name */}
+          {/* Right Side — Seamless Feathered Portrait Merging into Background */}
           <motion.div
             className="hero-photo-col"
-            initial={{ opacity: 0, x: 24, scale: 0.96 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.3, ease }}
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.25, ease }}
           >
-            <motion.div
-              className="hero-photo-card"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
+            <div className="hero-photo-card">
               <img
                 src={profileImg}
                 alt="Sri Mallika Ardhala — Java Full Stack Developer"
-                className="hero-photo-img"
+                className="hero-portrait-blend"
               />
-            </motion.div>
+            </div>
+
+            <div className="hero-tech-rail" aria-hidden="true">
+              <div className="hero-tech-chip">
+                <strong>Java</strong>
+              </div>
+              <div className="hero-tech-chip">
+                <strong>Spring Boot</strong>
+              </div>
+              <div className="hero-tech-chip">
+                <strong>React</strong>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
