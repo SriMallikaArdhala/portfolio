@@ -94,16 +94,25 @@ export const skillGroups = [
 
 export const internships = [
   {
-    period: "2024",
-    grade: "Grade A",
-    role: "Java Full Stack Developer Intern",
-    organization: "EduSkills Academy — AICTE Virtual Internship Program",
+    period: "2026",
+    grade: "Backend Training",
+    role: "Java Backend Developer Trainee",
+    organization: "HulkHire Tech",
     details: [
-      "Developed full-stack web applications using Java, Spring Boot, and MySQL.",
-      "Followed MVC architecture to separate controller, service, and persistence layers.",
-      "Built and consumed RESTful APIs with structured request/response handling.",
-      "Implemented JDBC connectivity and relational database integration.",
-      "Worked on frontend integration using HTML, CSS, and JSP.",
+      "Worked on backend payment integration services using Java, Spring Boot, and microservices architecture.",
+      "Integrated PayPal APIs over REST for handling payment requests and transaction processing.",
+      "Used MySQL for persisting payment and transaction records and performed API testing and debugging.",
+    ],
+  },
+  {
+    period: "2025 – 2026",
+    grade: "Full Stack Training",
+    role: "Java Full Stack Technical Trainee",
+    organization: "Codegnan IT Solutions",
+    details: [
+      "Gained practical hands-on experience in Core Java, OOP, Collections Framework, and SQL.",
+      "Developed REST APIs and database-driven web applications using Java, Spring Boot, and MySQL.",
+      "Practiced full-stack development workflows with React.js, Git, and GitHub.",
     ],
   },
   {
@@ -115,6 +124,17 @@ export const internships = [
       "Gained hands-on experience with AWS S3 and EC2 cloud infrastructure.",
       "Worked with cloud-based data engineering concepts and storage workflows.",
       "Explored data pipelines and scalable cloud deployment fundamentals.",
+    ],
+  },
+  {
+    period: "2024",
+    grade: "Grade A",
+    role: "Java Full Stack Developer Intern",
+    organization: "EduSkills Academy — AICTE Virtual Internship Program",
+    details: [
+      "Developed full-stack web applications using Java, Spring Boot, and MySQL.",
+      "Followed MVC architecture to separate controller, service, and persistence layers.",
+      "Built and consumed RESTful APIs with JDBC connectivity and JSP/HTML/CSS integration.",
     ],
   },
 ];

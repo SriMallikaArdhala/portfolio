@@ -24,8 +24,8 @@ export default function Experience() {
         >
           <span className="section-index">03</span>
           <div>
-            <span className="section-kicker">AICTE Virtual Internships</span>
-            <h2 className="section-title">Internship Experience</h2>
+            <span className="section-kicker">Training &amp; Internships</span>
+            <h2 className="section-title">Experience &amp; Training</h2>
           </div>
         </motion.div>
 
