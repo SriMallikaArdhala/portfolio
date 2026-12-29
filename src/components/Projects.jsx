@@ -43,8 +43,9 @@ export default function Projects() {
               key={project.id}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -6, scale: 1.01 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease }}
+              transition={{ duration: 0.45, delay: idx * 0.07, ease }}
               onClick={() => setSelectedProject(project)}
               tabIndex={0}
               role="button"
@@ -144,6 +145,7 @@ export default function Projects() {
                 className="github-repo-card"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6, scale: 1.01 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.07, ease }}
                 onClick={() => setSelectedProject(repo)}

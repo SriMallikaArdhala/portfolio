@@ -30,8 +30,9 @@ export default function Certifications() {
                 key={cert.title}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5, scale: 1.015 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease }}
+                transition={{ duration: 0.45, delay: idx * 0.07, ease }}
               >
                 <div>
                   <span
@@ -86,8 +87,9 @@ export default function Certifications() {
                 key={ach.index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5, scale: 1.015 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.09, ease }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease }}
               >
                 <span className="mono" style={{ fontSize: "0.78rem", color: "#8c5223" }}>
                   {ach.index}

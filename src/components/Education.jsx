@@ -28,8 +28,9 @@ export default function Education() {
               key={edu.degree}
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ x: 6 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease }}
             >
               <span className="mono" style={{ fontSize: "0.85rem", color: "#8c5223" }}>
                 {edu.period}

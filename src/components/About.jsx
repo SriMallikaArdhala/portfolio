@@ -55,8 +55,9 @@ export default function About() {
                 key={note.label}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
+                whileHover={{ y: -4, x: 3 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: 0.12 + idx * 0.1, ease }}
+                transition={{ duration: 0.45, delay: 0.1 + idx * 0.08, ease }}
               >
                 <div className="ledger-label">{note.label}</div>
                 <p style={{ fontSize: "0.95rem" }}>{note.value}</p>

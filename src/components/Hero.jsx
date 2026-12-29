@@ -146,20 +146,24 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Right Column: Clean Rounded-Rectangle Portrait */}
+          {/* Right Column: Blended Portrait close to Name */}
           <motion.div
             className="hero-photo-col"
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.35, ease }}
+            initial={{ opacity: 0, x: 24, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.3, ease }}
           >
-            <div className="hero-photo-card">
+            <motion.div
+              className="hero-photo-card"
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
               <img
                 src={profileImg}
                 alt="Sri Mallika Ardhala — Java Full Stack Developer"
                 className="hero-photo-img"
               />
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

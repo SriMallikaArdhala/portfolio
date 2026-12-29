@@ -40,8 +40,9 @@ export default function Experience() {
               key={item.role}
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
+              whileHover={{ x: 6 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.12, ease }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease }}
             >
               <span className="timeline-node" aria-hidden="true" />
               <div className="exp-meta">

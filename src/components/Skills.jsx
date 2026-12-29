@@ -28,8 +28,9 @@ export default function Skills() {
               key={group.category}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -6, scale: 1.015 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.06, ease }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease }}
             >
               <div className="skill-cluster-head">
                 <span className="skill-cluster-idx">{group.index}</span>
@@ -37,9 +38,14 @@ export default function Skills() {
               </div>
               <div className="skill-tags">
                 {group.items.map((item) => (
-                  <span className="skill-tag" key={item}>
+                  <motion.span
+                    className="skill-tag"
+                    key={item}
+                    whileHover={{ scale: 1.06, y: -2 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 20 }}
+                  >
                     {item}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
