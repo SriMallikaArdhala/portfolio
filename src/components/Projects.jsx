@@ -139,33 +139,59 @@ export default function Projects() {
 
           <div className="github-grid">
             {githubRepositories.map((repo, i) => (
-              <motion.a
+              <motion.article
                 key={repo.name}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="github-repo-card"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.07, ease }}
+                onClick={() => setSelectedProject(repo)}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open details for ${repo.name}`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProject(repo);
+                  }
+                }}
               >
                 <div>
                   <div className="mono" style={{ fontSize: "0.74rem", color: "var(--lavender)", marginBottom: "6px" }}>
                     {repo.stack}
                   </div>
-                  <h4 style={{ fontSize: "1.1rem", color: "var(--off-white)", marginBottom: "8px" }}>
+                  <h4 style={{ fontSize: "1.12rem", color: "var(--off-white)", marginBottom: "8px" }}>
                     {repo.name}
                   </h4>
                   <p style={{ fontSize: "0.88rem", color: "rgba(245, 239, 230, 0.78)" }}>
                     {repo.description}
                   </p>
                 </div>
-                <span className="mono" style={{ fontSize: "0.78rem", color: "var(--peach)", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                  <span>Open Repository</span>
-                  <ArrowUpRight size={14} />
-                </span>
-              </motion.a>
+
+                <div
+                  style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className="btn btn-apricot btn-sm"
+                    onClick={() => setSelectedProject(repo)}
+                  >
+                    <Eye size={14} />
+                    <span>View Details</span>
+                  </button>
+                  <a
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-light btn-sm"
+                  >
+                    <span>Open Repository</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </motion.article>
             ))}
           </div>
         </motion.div>
@@ -210,7 +236,7 @@ export default function Projects() {
                   {selectedProject.title}
                 </h3>
                 <p style={{ marginTop: "10px", color: "rgba(245, 239, 230, 0.85)" }}>
-                  {selectedProject.summary}
+                  {selectedProject.summary || selectedProject.description}
                 </p>
 
                 <div className="modal-section-block">

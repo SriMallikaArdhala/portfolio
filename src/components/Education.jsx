@@ -41,11 +41,9 @@ export default function Education() {
                 </p>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div className="mono" style={{ fontWeight: 600, fontSize: "0.92rem" }}>
-                  {edu.score}
-                </div>
+                <div className="edu-score-badge">{edu.score}</div>
                 {edu.note && (
-                  <div className="mono" style={{ fontSize: "0.76rem", color: "var(--plum)" }}>
+                  <div className="mono" style={{ fontSize: "0.75rem", color: "#8c5223", marginTop: "6px" }}>
                     {edu.note}
                   </div>
                 )}

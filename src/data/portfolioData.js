@@ -94,25 +94,25 @@ export const skillGroups = [
 
 export const internships = [
   {
-    period: "2026",
-    grade: "Backend Training",
-    role: "Java Backend Developer Trainee",
-    organization: "HulkHire Tech",
+    period: "Present",
+    grade: "Ongoing Training",
+    role: "Java Full Stack Trainee (JFS)",
+    organization: "Codegnan IT Solutions",
     details: [
-      "Worked on backend payment integration services using Java, Spring Boot, and microservices architecture.",
-      "Integrated PayPal APIs over REST for handling payment requests and transaction processing.",
-      "Used MySQL for persisting payment and transaction records and performed API testing and debugging.",
+      "Currently undergoing intensive Java Full Stack training covering Core Java, OOP, Collections Framework, and SQL.",
+      "Building REST APIs and database-driven web applications using Java, Spring Boot, and MySQL.",
+      "Practicing full-stack integration with React.js, HTML, CSS, JavaScript, Git, and GitHub.",
     ],
   },
   {
-    period: "2025 – 2026",
-    grade: "Full Stack Training",
-    role: "Java Full Stack Technical Trainee",
-    organization: "Codegnan IT Solutions",
+    period: "Aug – Sep 2026",
+    grade: "2 Months • Completed",
+    role: "Java Developer Trainee",
+    organization: "HulkHire Tech",
     details: [
-      "Gained practical hands-on experience in Core Java, OOP, Collections Framework, and SQL.",
-      "Developed REST APIs and database-driven web applications using Java, Spring Boot, and MySQL.",
-      "Practiced full-stack development workflows with React.js, Git, and GitHub.",
+      "Completed 2-month backend training building the PayPal Payment Integration System using Java, Spring Boot, and microservices.",
+      "Integrated PayPal APIs over REST for handling payment requests and transaction processing.",
+      "Managed payment and transaction records in MySQL and performed REST API testing and debugging.",
     ],
   },
   {
@@ -234,28 +234,95 @@ export const projects = [
 
 export const githubRepositories = [
   {
+    id: "repo-vendor-contract",
+    number: "05",
+    category: "Spring Boot • MySQL",
+    year: "2025",
     name: "vendor-contract-system",
+    title: "Vendor Contract Management System",
     stack: "Java • Spring Boot • MySQL",
-    description: "Vendor contract lifecycle management with automated expiry alerts and role-based dashboards.",
+    description:
+      "Vendor contract lifecycle management with automated expiry alerts and role-based dashboards.",
+    problem:
+      "Organizations need centralized vendor onboarding, contract versioning, and proactive expiry tracking.",
+    features: [
+      "Vendor onboarding and multi-vendor contract lifecycle tracking",
+      "Automated contract expiry alerts and document management",
+      "Role-based Admin and Vendor dashboards backed by MySQL",
+    ],
+    contribution:
+      "Built the Spring Boot REST APIs, normalized relational MySQL tables, and role-based workflows.",
+    technologies: ["Java", "Spring Boot", "REST APIs", "MySQL", "HTML", "CSS"],
     url: "https://github.com/SriMallikaArdhala/vendor-contract-system.git",
+    repoUrl: "https://github.com/SriMallikaArdhala/vendor-contract-system.git",
   },
   {
+    id: "repo-banking-system",
+    number: "06",
+    category: "Java Servlets • JSP • JDBC",
+    year: "2024",
     name: "banking-system",
+    title: "Bank Management System",
     stack: "Java • Servlets • JSP • JDBC",
-    description: "Role-based banking web application supporting fund transfers and transaction history.",
+    description:
+      "Role-based banking web application supporting fund transfers and transaction history.",
+    problem:
+      "Banking operations require secure session handling, role separation, and reliable SQL transaction updates.",
+    features: [
+      "Admin and Customer role-based login and session management",
+      "Account creation, fund transfers, and transaction history",
+      "Normalized MySQL database connected via JDBC",
+    ],
+    contribution:
+      "Implemented Servlet controllers, JSP views, JDBC persistence, and exception handling.",
+    technologies: ["Java", "Servlets", "JSP", "JDBC", "MySQL", "HTML", "CSS"],
     url: "https://github.com/SriMallikaArdhala/banking-system.git",
+    repoUrl: "https://github.com/SriMallikaArdhala/banking-system.git",
   },
   {
+    id: "repo-campus-placement",
+    number: "07",
+    category: "Full Stack Web",
+    year: "2025",
     name: "campus-placement-management-system",
+    title: "Campus Placement Management System",
     stack: "Full Stack Web",
-    description: "Campus placement coordination and student recruitment tracking system.",
+    description:
+      "Campus placement coordination and student recruitment tracking system.",
+    problem:
+      "Coordinating student eligibility, company drives, and application statuses manually is error-prone.",
+    features: [
+      "Student profile and placement drive tracking",
+      "Application status management for campus recruitment",
+      "Structured backend and database-driven workflows",
+    ],
+    contribution:
+      "Developed core application modules and database-backed recruitment tracking features.",
+    technologies: ["Java", "Web Technologies", "SQL", "GitHub"],
     url: "https://github.com/SriMallikaArdhala/campus-placement-management-system.git",
+    repoUrl: "https://github.com/SriMallikaArdhala/campus-placement-management-system.git",
   },
   {
+    id: "repo-taskmanager",
+    number: "08",
+    category: "Web Application",
+    year: "2025",
     name: "taskmanager",
+    title: "Task Manager Application",
     stack: "Web Application",
     description: "Task organization and workflow tracking application.",
+    problem:
+      "Keeping track of daily engineering tasks, priorities, and completion states in one clean interface.",
+    features: [
+      "Create, update, and organize tasks by status",
+      "Clean, responsive workflow tracking interface",
+      "Structured CRUD operations",
+    ],
+    contribution:
+      "Designed and implemented the task management logic and responsive UI.",
+    technologies: ["JavaScript", "HTML", "CSS", "GitHub"],
     url: "https://github.com/SriMallikaArdhala/taskmanager.git",
+    repoUrl: "https://github.com/SriMallikaArdhala/taskmanager.git",
   },
 ];
 
