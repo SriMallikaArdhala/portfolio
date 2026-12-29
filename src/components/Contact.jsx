@@ -1,7 +1,11 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { AlertCircle, CheckCircle2, Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { motion } from "framer-motion";
+import { AlertCircle, CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { personalInfo } from "../data/portfolioData";
+import MagneticButton from "./MagneticButton";
+
+const ease = [0.22, 1, 0.36, 1];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -78,18 +82,29 @@ export default function Contact() {
   };
 
   return (
-    <section className="section surface-linen reveal" id="contact">
+    <section className="section surface-linen" id="contact">
       <div className="container">
-        <div className="section-header">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease }}
+        >
           <span className="section-index">08</span>
           <div>
             <span className="section-kicker">Correspondence</span>
             <h2 className="section-title">Get In Touch</h2>
           </div>
-        </div>
+        </motion.div>
 
         <div className="contact-layout">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease }}
+          >
             <p style={{ fontSize: "1.05rem", marginBottom: "22px" }}>
               I am actively looking for 2026 graduate Java Full Stack Developer and Software
               Engineer opportunities. Feel free to send a message or connect directly.
@@ -131,9 +146,17 @@ export default function Contact() {
                 <span>{personalInfo.location}</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+          <motion.form
+            className="contact-form"
+            onSubmit={handleSubmit}
+            noValidate
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease }}
+          >
             <div className="form-field">
               <label htmlFor="full-name">Full Name</label>
               <input
@@ -186,27 +209,34 @@ export default function Contact() {
               />
             </div>
 
-            <button
+            <MagneticButton
+              as="button"
               type="submit"
               className="btn btn-terracotta"
               style={{ width: "100%" }}
               disabled={sending}
             >
-              <Send size={16} />
+              {sending ? <Loader2 size={16} className="spin" /> : <Send size={16} />}
               <span>{sending ? "Sending Message..." : "Send Message"}</span>
-            </button>
+            </MagneticButton>
 
             {status && (
-              <div className={`form-status ${status.type}`} role="status" aria-live="polite">
+              <motion.div
+                className={`form-status ${status.type}`}
+                role="status"
+                aria-live="polite"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
                 {status.type === "success" ? (
                   <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: "2px" }} />
                 ) : (
                   <AlertCircle size={18} style={{ flexShrink: 0, marginTop: "2px" }} />
                 )}
                 <span>{status.text}</span>
-              </div>
+              </motion.div>
             )}
-          </form>
+          </motion.form>
         </div>
       </div>
     </section>

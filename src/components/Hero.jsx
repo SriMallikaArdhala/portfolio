@@ -1,39 +1,144 @@
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, MapPin } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { personalInfo } from "../data/portfolioData";
 import profileImg from "../assets/profile.jpg";
+import MagneticButton from "./MagneticButton";
+
+const ease = [0.22, 1, 0.36, 1];
+
+const headlineLines = [
+  { text: "Building ", em: "Reliable", suffix: " Software." },
+  { text: "Solving Real Problems.", em: "", suffix: "" },
+  { text: "Learning Every Day.", em: "", suffix: "" },
+];
 
 export default function Hero() {
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 22 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 22 });
+
+  const pineX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const pineY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
+  const frameX = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
+  const frameY = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const photoX = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
+  const photoY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
-    <section className="hero" id="home">
+    <section
+      className="hero"
+      id="home"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="hero-arch-bg" aria-hidden="true">
+        <div className="hero-grid-pattern" />
+        <div className="hero-grain" />
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 1200 720"
+          preserveAspectRatio="none"
+          style={{ position: "absolute", inset: 0, opacity: 0.2 }}
+        >
+          <motion.line
+            x1="0"
+            y1="140"
+            x2="1200"
+            y2="460"
+            stroke="#182522"
+            strokeWidth="0.8"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.5, ease }}
+          />
+          <motion.line
+            x1="820"
+            y1="0"
+            x2="680"
+            y2="720"
+            stroke="#D16B4D"
+            strokeWidth="0.8"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 1.8, delay: 0.2, ease }}
+          />
+        </svg>
+      </div>
+
       <div className="container">
         <div className="hero-grid">
           <div>
-            <p className="hero-kicker hero-stagger">
+            <motion.p
+              className="hero-kicker"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease }}
+            >
               HELLO, I&apos;M {personalInfo.name.toUpperCase()}
-            </p>
+            </motion.p>
 
-            <h1 className="hero-title hero-stagger hs-2">
-              Building <em>Reliable</em> Software.
-              <br />
-              Solving Real Problems.
-              <br />
-              Learning Every Day.
+            <h1 className="hero-title">
+              {headlineLines.map((line, i) => (
+                <span key={i} style={{ display: "block", overflow: "hidden" }}>
+                  <motion.span
+                    style={{ display: "inline-block" }}
+                    initial={{ y: "110%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{ duration: 0.7, delay: 0.12 + i * 0.12, ease }}
+                  >
+                    {line.text}
+                    {line.em && <em>{line.em}</em>}
+                    {line.suffix}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
 
-            <p className="hero-role hero-stagger hs-3">{personalInfo.role}</p>
+            <motion.p
+              className="hero-role"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.45, ease }}
+            >
+              {personalInfo.role}
+            </motion.p>
 
-            <p className="hero-desc hero-stagger hs-4">
+            <motion.p
+              className="hero-desc"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.55, ease }}
+            >
               I am a Java Full Stack Developer and 2026 B.Tech IT graduate passionate about building
               practical web applications, designing backend systems and solving challenging problems
               through code.
-            </p>
+            </motion.p>
 
-            <div className="hero-cta hero-stagger hs-5">
-              <a href="#projects" className="btn btn-terracotta">
+            <motion.div
+              className="hero-cta"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.65, ease }}
+            >
+              <MagneticButton href="#projects" className="btn btn-terracotta">
                 <span>View My Work</span>
                 <ArrowUpRight size={16} />
-              </a>
-              <a
+              </MagneticButton>
+
+              <MagneticButton
                 href={personalInfo.resumePdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -41,13 +146,19 @@ export default function Hero() {
               >
                 <Download size={16} />
                 <span>Download Resume</span>
-              </a>
-              <a href="#contact" className="btn btn-outline-dark">
-                <span>Contact Me</span>
-              </a>
-            </div>
+              </MagneticButton>
 
-            <div className="hero-meta hero-stagger hs-5">
+              <MagneticButton href="#contact" className="btn btn-outline-dark">
+                <span>Contact Me</span>
+              </MagneticButton>
+            </motion.div>
+
+            <motion.div
+              className="hero-meta"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.78 }}
+            >
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <MapPin size={14} />
                 {personalInfo.location}
@@ -70,29 +181,72 @@ export default function Hero() {
                 <Linkedin size={14} />
                 <span>LinkedIn</span>
               </a>
-            </div>
+            </motion.div>
 
-            <a href="#about" className="scroll-cue">
-              <ArrowDown size={14} />
+            <a href="#about" className="scroll-indicator">
+              <span className="scroll-line-track" aria-hidden="true">
+                <motion.span
+                  className="scroll-line-runner"
+                  animate={{ x: [-12, 28] }}
+                  transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </span>
               <span>Scroll to Engineering Journal</span>
             </a>
           </div>
 
-          <div className="hero-portrait-col hero-stagger hs-3">
-            <div className="portrait-frame">
+          {/* Asymmetrical Layered Portrait Composition with Mouse Parallax */}
+          <div className="portrait-composition">
+            <motion.div
+              className="portrait-backing-pine"
+              style={{ x: pineX, y: pineY }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2, ease }}
+              aria-hidden="true"
+            />
+            <motion.div
+              className="portrait-backing-terracotta"
+              style={{ x: frameX, y: frameY }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.3, ease }}
+              aria-hidden="true"
+            />
+
+            <motion.div
+              className="portrait-mask-wrap"
+              style={{ x: photoX, y: photoY }}
+              initial={{
+                clipPath: "inset(100% 0% 0% 0%)",
+                scale: 1.06,
+                rotate: -2.5,
+                opacity: 0.6,
+              }}
+              animate={{
+                clipPath: "inset(0% 0% 0% 0%)",
+                scale: 1,
+                rotate: 0,
+                opacity: 1,
+              }}
+              transition={{ duration: 0.95, delay: 0.25, ease }}
+            >
               <img
                 src={profileImg}
                 alt="Sri Mallika Ardhala — Java Full Stack Developer"
                 className="portrait-img"
               />
-              <div className="portrait-caption">
-                <span>B.TECH IT &apos;26</span>
-                <span>CGPA 8.67 / 10</span>
-              </div>
-            </div>
-            <p className="mono" style={{ fontSize: "0.75rem", color: "rgba(37,43,40,0.72)" }}>
-              {personalInfo.availability}
-            </p>
+            </motion.div>
+
+            <motion.div
+              className="portrait-identity-tag"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.75, ease }}
+            >
+              <div>SRI MALLIKA ARDHALA</div>
+              <div style={{ color: "var(--sage)" }}>JAVA • SPRING BOOT • REACT</div>
+            </motion.div>
           </div>
         </div>
       </div>

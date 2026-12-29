@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MotionConfig, motion, useScroll } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -24,15 +25,11 @@ const sectionIds = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const onScroll = () => {
       const top = window.scrollY;
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0;
-      setScrollProgress(pct);
-
       let current = "home";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -48,28 +45,11 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <>
-      <div
+    <MotionConfig reducedMotion="user">
+      <motion.div
         className="scroll-progress"
-        style={{ width: `${scrollProgress}%` }}
+        style={{ scaleX: scrollYProgress, width: "100%" }}
         aria-hidden="true"
       />
 
@@ -87,6 +67,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

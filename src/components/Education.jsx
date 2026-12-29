@@ -1,20 +1,36 @@
+import { motion } from "framer-motion";
 import { educationList } from "../data/portfolioData";
+
+const ease = [0.22, 1, 0.36, 1];
 
 export default function Education() {
   return (
-    <section className="section surface-white reveal" id="education">
+    <section className="section surface-white" id="education">
       <div className="container">
-        <div className="section-header">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease }}
+        >
           <span className="section-index">05</span>
           <div>
             <span className="section-kicker">Academic Record</span>
             <h2 className="section-title">Education</h2>
           </div>
-        </div>
+        </motion.div>
 
         <div className="edu-timeline">
-          {educationList.map((edu) => (
-            <div className="edu-row" key={edu.degree}>
+          {educationList.map((edu, idx) => (
+            <motion.div
+              className="edu-row"
+              key={edu.degree}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease }}
+            >
               <span className="mono" style={{ fontSize: "0.85rem", color: "var(--terracotta)" }}>
                 {edu.period}
               </span>
@@ -34,7 +50,7 @@ export default function Education() {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

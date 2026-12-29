@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp, GitBranch } from "lucide-react";
-import { additionalRepositories, projects } from "../data/portfolioData";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown, ChevronUp, GitBranch, Github } from "lucide-react";
+import { additionalRepositories, personalInfo, projects } from "../data/portfolioData";
+
+const ease = [0.22, 1, 0.36, 1];
 
 function ProjectDiagram({ id }) {
   if (id === "blockchain-smart-nft") {
@@ -114,24 +117,34 @@ export default function Projects() {
   const secondary = projects.filter((p) => !p.featured);
 
   return (
-    <section className="section surface-mist reveal" id="projects">
+    <section className="section surface-mist" id="projects">
       <div className="container">
-        <div className="section-header">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease }}
+        >
           <span className="section-index">04</span>
           <div>
             <span className="section-kicker">Case-Study Archive</span>
             <h2 className="section-title">Selected Projects &amp; Research</h2>
           </div>
-        </div>
+        </motion.div>
 
         <div className="projects-archive">
           {featured.map((project, idx) => {
             const isLight = idx % 2 === 1;
             const isOpen = Boolean(expanded[project.id]);
             return (
-              <article
+              <motion.article
                 key={project.id}
                 className={`featured-project ${isLight ? "light-variant" : ""}`}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.65, ease }}
               >
                 <div>
                   <span className="project-kicker">
@@ -174,44 +187,72 @@ export default function Projects() {
                     )}
                   </div>
 
-                  {isOpen && (
-                    <div className="case-study-drawer">
-                      <div>
-                        <strong className="mono" style={{ fontSize: "0.78rem" }}>PROBLEM STATEMENT:</strong>
-                        <p>{project.problem}</p>
-                      </div>
-                      <div>
-                        <strong className="mono" style={{ fontSize: "0.78rem" }}>KEY FEATURES:</strong>
-                        <ul className="clean-bullets" style={{ marginTop: "6px" }}>
-                          {project.features.map((f, i) => (
-                            <li key={i}>{f}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <strong className="mono" style={{ fontSize: "0.78rem" }}>MY CONTRIBUTION:</strong>
-                        <p>{project.contribution}</p>
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        className="case-study-drawer"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease }}
+                      >
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.78rem" }}>PROBLEM STATEMENT:</strong>
+                          <p>{project.problem}</p>
+                        </div>
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.78rem" }}>KEY FEATURES:</strong>
+                          <ul className="clean-bullets" style={{ marginTop: "6px" }}>
+                            {project.features.map((f, i) => (
+                              <li key={i}>{f}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <strong className="mono" style={{ fontSize: "0.78rem" }}>MY CONTRIBUTION:</strong>
+                          <p>{project.contribution}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
-                <div className="project-diagram-box">
+                <motion.div
+                  className="project-diagram-box"
+                  initial={{ clipPath: "inset(0% 100% 0% 0%)", opacity: 0.6 }}
+                  whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.8, delay: 0.15, ease }}
+                >
                   <ProjectDiagram id={project.id} />
-                </div>
-              </article>
+                </motion.div>
+              </motion.article>
             );
           })}
 
           <div className="project-grid-secondary">
-            {secondary.map((project) => {
+            {secondary.map((project, idx) => {
               const isOpen = Boolean(expanded[project.id]);
               return (
-                <article className="project-row-card" key={project.id}>
+                <motion.article
+                  className="project-row-card"
+                  key={project.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease }}
+                >
                   <div>
-                    <div className="project-diagram-box" style={{ marginBottom: "18px", padding: "12px" }}>
+                    <motion.div
+                      className="project-diagram-box"
+                      style={{ marginBottom: "18px", padding: "12px" }}
+                      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.7, ease }}
+                    >
                       <ProjectDiagram id={project.id} />
-                    </div>
+                    </motion.div>
                     <span className="project-kicker">
                       {project.number} • {project.category} • {project.year}
                     </span>
@@ -253,55 +294,83 @@ export default function Projects() {
                       )}
                     </div>
 
-                    {isOpen && (
-                      <div className="case-study-drawer">
-                        <div>
-                          <strong className="mono" style={{ fontSize: "0.75rem" }}>PROBLEM:</strong>
-                          <p>{project.problem}</p>
-                        </div>
-                        <div>
-                          <strong className="mono" style={{ fontSize: "0.75rem" }}>FEATURES:</strong>
-                          <ul className="clean-bullets" style={{ marginTop: "6px" }}>
-                            {project.features.map((f, i) => (
-                              <li key={i}>{f}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <strong className="mono" style={{ fontSize: "0.75rem" }}>CONTRIBUTION:</strong>
-                          <p>{project.contribution}</p>
-                        </div>
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          className="case-study-drawer"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease }}
+                        >
+                          <div>
+                            <strong className="mono" style={{ fontSize: "0.75rem" }}>PROBLEM:</strong>
+                            <p>{project.problem}</p>
+                          </div>
+                          <div>
+                            <strong className="mono" style={{ fontSize: "0.75rem" }}>FEATURES:</strong>
+                            <ul className="clean-bullets" style={{ marginTop: "6px" }}>
+                              {project.features.map((f, i) => (
+                                <li key={i}>{f}</li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <strong className="mono" style={{ fontSize: "0.75rem" }}>CONTRIBUTION:</strong>
+                            <p>{project.contribution}</p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
         </div>
 
-        <div className="repo-strip">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <GitBranch size={18} style={{ color: "var(--pine)" }} />
-            <span className="mono" style={{ fontSize: "0.82rem", fontWeight: 500 }}>
-              Additional GitHub Repositories:
-            </span>
+        {/* GitHub Repositories Index */}
+        <motion.div
+          className="github-strip"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <GitBranch size={18} style={{ color: "var(--sage)" }} />
+              <span className="mono" style={{ fontSize: "0.84rem", color: "var(--sage)" }}>
+                GitHub &amp; Additional Documented Repositories
+              </span>
+            </div>
+            <a
+              href={personalInfo.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-terracotta btn-sm"
+            >
+              <Github size={15} />
+              <span>@SriMallikaArdhala</span>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+
+          <div className="github-repo-pills">
             {additionalRepositories.map((repo) => (
               <a
                 key={repo.name}
                 href={repo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline-dark btn-sm"
+                className="btn btn-outline-light btn-sm"
               >
                 <span>{repo.name}</span>
                 <ArrowUpRight size={14} />
               </a>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
