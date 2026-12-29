@@ -13,10 +13,10 @@ export default function About() {
   const watermarkY = useTransform(scrollYProgress, [0, 1], [-24, 48]);
 
   return (
-    <section ref={sectionRef} className="section surface-white" id="about">
+    <section ref={sectionRef} className="section surface-cream" id="about">
       <div className="container" style={{ position: "relative" }}>
         <motion.div className="about-watermark" style={{ y: watermarkY }} aria-hidden="true">
-          2026
+          JAVA
         </motion.div>
 
         <motion.div

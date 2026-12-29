@@ -13,7 +13,7 @@ export default function Experience() {
   const spineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section className="section surface-linen" id="experience">
+    <section className="section surface-plum" id="experience">
       <div className="container">
         <motion.div
           className="section-header"

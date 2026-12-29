@@ -5,7 +5,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Skills() {
   return (
-    <section className="section surface-pine" id="skills">
+    <section className="section surface-deep" id="skills">
       <div className="container">
         <motion.div
           className="section-header"

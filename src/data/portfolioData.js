@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Sri Mallika Ardhala",
   initials: "SMA",
-  role: "Java Full Stack Developer | Software Engineer | B.Tech Information Technology Graduate (2026)",
+  role: "Java Full Stack & Backend Developer | B.Tech IT (2026)",
   location: "Hyderabad, India",
   email: "ardhalamallika@gmail.com",
   phone: "+91-9505415413",
@@ -9,28 +9,28 @@ export const personalInfo = {
   linkedinUrl: "https://linkedin.com/in/mallika-b97027323",
   resumePdfUrl:
     "https://drive.google.com/file/d/1IOUDjoyblvikBqSYalnHG0SUxxrvA-NS/view?usp=drive_link",
-  availability: "Available for 2026 Graduate Java Full Stack & Software Engineer Roles",
+  availability: "Open to 2026 Java Full Stack & Backend Developer Roles",
 };
 
 export const aboutContent = {
   paragraphs: [
-    "I am a 2026 Information Technology graduate from Vasireddy Venkatadri Institute of Technology, passionate about Java Full Stack development and software engineering.",
-    "I enjoy understanding how applications work internally, building backend functionality, designing database structures and connecting frontend interfaces with reliable backend services.",
-    "Through academic projects, internships and independent learning, I have gained practical experience with Java, Spring Boot, REST APIs, MySQL, React.js, AWS and software development concepts.",
-    "I believe in continuous learning, writing structured code and improving through practical implementation.",
+    "I am a 2026 Information Technology graduate from Vasireddy Venkatadri Institute of Technology, focused on Java Full Stack and Backend Engineering.",
+    "I enjoy designing how server-side systems work internally—structuring MVC layers, writing clean RESTful APIs in Spring Boot, modeling normalized MySQL schemas, and connecting them with responsive React.js interfaces.",
+    "Through my Java Full Stack and AWS Data Engineering internships at EduSkills Academy and hands-on backend projects, I have built practical experience across Core Java, Spring Boot, Servlets, JSP, JDBC, Hibernate, Microservices, and SQL.",
+    "I am looking for an entry-level Java Full Stack Developer or Backend Software Engineer role where I can write reliable, maintainable code and grow with an engineering team.",
   ],
   notes: [
     {
+      label: "Primary Focus",
+      value: "Java Full Stack & Backend Engineering (Spring Boot, REST APIs, Microservices, MySQL)",
+    },
+    {
       label: "Education",
-      value: "B.Tech IT, VVIT Guntur (2022–2026) • CGPA 8.67/10 • No active backlogs",
+      value: "B.Tech Information Technology, VVIT Guntur (2022–2026) • CGPA 8.67/10 • No active backlogs",
     },
     {
-      label: "Engineering Interests",
-      value: "Backend systems, MVC architecture, REST APIs, normalized SQL schemas, and cloud fundamentals",
-    },
-    {
-      label: "Problem Solving & Research",
-      value: "Data Structures & Algorithms in Java, plus Scopus-indexed IoT/Blockchain security research",
+      label: "Core Strengths",
+      value: "Object-Oriented Design, Data Structures & Algorithms in Java, JDBC/Hibernate, SQL Joins & Procedures",
     },
   ],
 };
@@ -38,15 +38,12 @@ export const aboutContent = {
 export const skillGroups = [
   {
     index: "01",
-    category: "Programming Languages",
-    items: ["Java", "Python", "SQL"],
-  },
-  {
-    index: "02",
-    category: "Backend Development",
+    category: "Java & Backend Core",
+    tag: "Primary Stack",
     items: [
       "Core Java",
       "Spring Boot",
+      "Spring JDBC",
       "Hibernate",
       "Servlets",
       "JSP",
@@ -56,48 +53,42 @@ export const skillGroups = [
     ],
   },
   {
+    index: "02",
+    category: "Databases & SQL",
+    tag: "Persistence",
+    items: ["MySQL", "SQL Queries", "Joins", "Stored Procedures", "Normalized Schema Design"],
+  },
+  {
     index: "03",
-    category: "Frontend",
-    items: ["HTML", "CSS", "JavaScript", "React.js"],
+    category: "Frontend Development",
+    tag: "UI Layer",
+    items: ["React.js", "JavaScript", "HTML5", "CSS3"],
   },
   {
     index: "04",
-    category: "Databases",
-    items: ["MySQL", "SQL Queries", "Joins", "Stored Procedures", "Schema Design"],
+    category: "Cloud & DevOps",
+    tag: "Deployment",
+    items: ["AWS S3", "AWS EC2", "Docker", "Git", "GitHub", "Maven"],
   },
   {
     index: "05",
-    category: "Cloud",
-    items: ["AWS S3", "AWS EC2", "AWS Data Engineering"],
-  },
-  {
-    index: "06",
-    category: "Core Computer Science",
+    category: "Computer Science Fundamentals",
+    tag: "Architecture",
     items: [
       "Object-Oriented Programming",
-      "Data Structures and Algorithms",
+      "Data Structures & Algorithms",
       "Collections Framework",
       "Exception Handling",
       "DBMS",
-      "Computer Networks",
-      "Operating Systems",
-      "MVC",
+      "MVC Architecture",
       "SDLC",
     ],
   },
   {
-    index: "07",
-    category: "Developer Tools",
-    items: [
-      "Git",
-      "GitHub",
-      "Maven",
-      "VS Code",
-      "IntelliJ IDEA",
-      "Eclipse",
-      "Postman",
-      "Jira",
-    ],
+    index: "06",
+    category: "Engineering Tools",
+    tag: "Workflow",
+    items: ["IntelliJ IDEA", "Eclipse", "VS Code", "Postman", "Jira", "MySQL Workbench"],
   },
 ];
 
@@ -108,12 +99,11 @@ export const internships = [
     role: "Java Full Stack Developer Intern",
     organization: "EduSkills Academy — AICTE Virtual Internship Program",
     details: [
-      "Developed full-stack web applications using Java, Spring Boot and MySQL.",
-      "Followed MVC architecture.",
-      "Built and consumed RESTful APIs.",
-      "Implemented JDBC connectivity and database integration.",
-      "Worked on frontend integration using HTML, CSS and JSP.",
-      "Completed the internship with Grade A.",
+      "Developed full-stack web applications using Java, Spring Boot, and MySQL.",
+      "Followed MVC architecture to separate controller, service, and persistence layers.",
+      "Built and consumed RESTful APIs with structured request/response handling.",
+      "Implemented JDBC connectivity and relational database integration.",
+      "Worked on frontend integration using HTML, CSS, and JSP.",
     ],
   },
   {
@@ -122,52 +112,25 @@ export const internships = [
     role: "AWS Data Engineering Intern",
     organization: "EduSkills Academy — AICTE Virtual Internship Program",
     details: [
-      "Gained hands-on experience with AWS S3 and EC2.",
-      "Worked with cloud-based data engineering concepts.",
-      "Learned about data pipelines and cloud storage solutions.",
-      "Explored cloud infrastructure setup.",
-      "Completed the internship with Outstanding grade.",
+      "Gained hands-on experience with AWS S3 and EC2 cloud infrastructure.",
+      "Worked with cloud-based data engineering concepts and storage workflows.",
+      "Explored data pipelines and scalable cloud deployment fundamentals.",
     ],
   },
 ];
 
 export const projects = [
   {
-    id: "blockchain-smart-nft",
+    id: "vendorguard",
     number: "01",
     featured: true,
-    isResearch: true,
-    category: "Research Publication • Security Framework",
-    year: "ICACTEA 2026",
-    title: "Lightweight Blockchain & Smart NFT Based Security Framework",
-    problem:
-      "IoT network traffic requires lightweight identity verification and tamper-resistant access control without heavy cryptographic overhead.",
-    summary:
-      "Developed a blockchain-based security framework for IoT network traffic protection using encryption, digital signatures, and Smart NFT authentication across network nodes. Published in a Scopus-indexed proceeding at ICACTEA 2026, Aditya University.",
-    features: [
-      "Network traffic cryptographic protection using encryption and digital signature concepts",
-      "Smart NFT authentication for decentralized identity verification across network nodes",
-      "Lightweight blockchain verification focused on network security and access control",
-      "Scopus-indexed research paper presented at ICACTEA 2026, Aditya University",
-    ],
-    contribution:
-      "Designed and implemented the Python security framework, cryptographic verification workflow, and co-authored the Scopus-indexed research manuscript.",
-    technologies: ["Python", "Blockchain", "Cryptography", "Network Security", "Smart NFT"],
-    repoUrl:
-      "https://github.com/SriMallikaArdhala/A-lightweight-Blockchain-Smart-NFT-security-Framework-for-IoT-Network-Traffic.git",
-    liveUrl: "",
-  },
-  {
-    id: "vendorguard",
-    number: "02",
-    featured: true,
-    category: "Enterprise Backend • Contract Lifecycle",
+    category: "Java Full Stack • Contract Lifecycle",
     year: "2025",
     title: "VendorGuard — Contract Management System",
     problem:
       "Organizations managing multiple vendors need structured contract tracking, version history, and proactive alerts before agreements expire.",
     summary:
-      "A vendor contract lifecycle management system built with Spring Boot and MySQL supporting vendor onboarding, contract versioning, document management, role-based dashboards, and automated expiry alerts.",
+      "A vendor contract lifecycle management system built with Java, Spring Boot, and MySQL supporting vendor onboarding, contract versioning, document management, role-based dashboards, and automated expiry alerts.",
     features: [
       "Vendor onboarding and multi-vendor contract version tracking",
       "Automated contract expiry alerts",
@@ -181,9 +144,32 @@ export const projects = [
     liveUrl: "",
   },
   {
+    id: "payment-integration-system",
+    number: "02",
+    featured: true,
+    category: "Backend Microservices • FinTech",
+    year: "2026",
+    title: "Payment Integration System",
+    problem:
+      "Decoupling payment request orchestration from external payment provider communication improves maintainability and fault isolation.",
+    summary:
+      "Backend payment processing services built with Spring Boot microservices architecture, integrating PayPal APIs over REST and persisting transaction records in MySQL.",
+    features: [
+      "Microservices architecture separating payment processing and provider services",
+      "PayPal API integration for secure payment request handling",
+      "REST APIs for inter-service communication",
+      "MySQL transaction persistence and API testing/debugging",
+    ],
+    contribution:
+      "Implemented the Spring Boot payment services, PayPal API integration, MySQL transaction schema, and REST API testing.",
+    technologies: ["Java", "Spring Boot", "Microservices", "REST APIs", "PayPal API", "MySQL", "Maven"],
+    repoUrl: "https://bitbucket.org/sri_mallika/workspace/projects/AUG26CT",
+    liveUrl: "",
+  },
+  {
     id: "bank-management-system",
     number: "03",
-    category: "Backend Web Application • FinTech",
+    category: "Java Backend Web App • Banking",
     year: "2024",
     title: "Bank Management System",
     problem:
@@ -203,53 +189,9 @@ export const projects = [
     liveUrl: "",
   },
   {
-    id: "blood-parameter-analysis",
-    number: "04",
-    category: "Machine Learning • Predictive Healthcare",
-    year: "2025",
-    title: "Blood Parameter Analysis for Predictive Healthcare",
-    problem:
-      "Manual interpretation of multi-parameter blood reports can delay early identification of potential health conditions.",
-    summary:
-      "An intelligent healthcare analysis system using Python classification algorithms and MySQL to preprocess blood report parameters and assist in identifying potential health conditions.",
-    features: [
-      "Data preprocessing and feature preparation with Pandas and NumPy",
-      "Supervised machine learning classification model training",
-      "MySQL integration for structured patient data storage and retrieval",
-      "Structured report-parameter analysis workflow",
-    ],
-    contribution:
-      "Built the Python data preprocessing pipeline, trained classification models, and integrated MySQL patient record storage.",
-    technologies: ["Python", "Machine Learning", "Pandas", "NumPy", "MySQL"],
-    repoUrl: "",
-    liveUrl: "",
-  },
-  {
-    id: "payment-integration-system",
-    number: "05",
-    category: "Microservices • Payment Backend",
-    year: "2026",
-    title: "Payment Integration System",
-    problem:
-      "Decoupling payment request orchestration from external payment provider communication improves maintainability and fault isolation.",
-    summary:
-      "Backend payment processing services built with Spring Boot microservices architecture, integrating PayPal APIs over REST and persisting transaction records in MySQL.",
-    features: [
-      "Microservices architecture separating payment processing and provider services",
-      "PayPal API integration for payment request handling",
-      "REST APIs for inter-service communication",
-      "MySQL transaction persistence and API testing/debugging",
-    ],
-    contribution:
-      "Implemented the Spring Boot payment services, PayPal API integration, MySQL transaction schema, and REST API testing.",
-    technologies: ["Java", "Spring Boot", "Microservices", "REST APIs", "MySQL", "Maven"],
-    repoUrl: "https://bitbucket.org/sri_mallika/workspace/projects/AUG26CT",
-    liveUrl: "",
-  },
-  {
     id: "ecommerce-web-application",
-    number: "06",
-    category: "Full Stack Web Application",
+    number: "04",
+    category: "Full Stack • Spring Boot + React",
     year: "2026",
     title: "E-Commerce Web Application",
     problem:
@@ -270,17 +212,29 @@ export const projects = [
   },
 ];
 
-export const additionalRepositories = [
+export const githubRepositories = [
   {
-    name: "vana-veda-MERN",
-    url: "https://github.com/SriMallikaArdhala/vana-veda-MERN.git",
+    name: "vendor-contract-system",
+    stack: "Java • Spring Boot • MySQL",
+    description: "Vendor contract lifecycle management with automated expiry alerts and role-based dashboards.",
+    url: "https://github.com/SriMallikaArdhala/vendor-contract-system.git",
+  },
+  {
+    name: "banking-system",
+    stack: "Java • Servlets • JSP • JDBC",
+    description: "Role-based banking web application supporting fund transfers and transaction history.",
+    url: "https://github.com/SriMallikaArdhala/banking-system.git",
   },
   {
     name: "campus-placement-management-system",
+    stack: "Full Stack Web",
+    description: "Campus placement coordination and student recruitment tracking system.",
     url: "https://github.com/SriMallikaArdhala/campus-placement-management-system.git",
   },
   {
     name: "taskmanager",
+    stack: "Web Application",
+    description: "Task organization and workflow tracking application.",
     url: "https://github.com/SriMallikaArdhala/taskmanager.git",
   },
 ];
@@ -334,37 +288,23 @@ export const certifications = [
     issuer: "IBM",
     year: "2024",
   },
-  {
-    title: "Artificial Intelligence Foundation",
-    badge: "Certification",
-    issuer: "Infosys Springboard",
-    year: "2024",
-  },
 ];
 
 export const achievements = [
   {
     index: "01",
-    title: "Scopus-Indexed Research Publication — ICACTEA 2026",
+    title: "NPTEL Java Programming — Elite Grade, Top 5% Nationally",
     detail:
-      "Published research paper on \"Lightweight Blockchain and Smart NFT Based Security Framework for Network Traffic\" at ICACTEA 2026, Aditya University.",
-    link: "https://github.com/SriMallikaArdhala/A-lightweight-Blockchain-Smart-NFT-security-Framework-for-IoT-Network-Traffic.git",
-    linkLabel: "View Research Repository",
+      "Ranked in the top 5% nationally in the 12-week Programming in Java certification conducted by IIT Kharagpur (2024).",
   },
   {
     index: "02",
-    title: "NPTEL Java Programming — Elite Grade, Top 5% Nationally",
-    detail:
-      "Ranked in the top 5% nationally in the 12-week Programming in Java certification conducted by IIT Kharagpur.",
-  },
-  {
-    index: "03",
     title: "AICTE Virtual Internships — Grade A & Outstanding",
     detail:
       "Completed Java Full Stack Developer (Grade A, 2024) and AWS Data Engineering (Outstanding Grade, 2025) programs via EduSkills Academy.",
   },
   {
-    index: "04",
+    index: "03",
     title: "ACM Student Member",
     detail:
       "Active ACM Student Member at VVIT; contributed to organizing technical and non-technical campus events.",

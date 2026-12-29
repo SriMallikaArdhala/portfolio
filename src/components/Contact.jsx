@@ -82,7 +82,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="section surface-linen" id="contact">
+    <section className="section surface-plum" id="contact">
       <div className="container">
         <motion.div
           className="section-header"
@@ -112,12 +112,12 @@ export default function Contact() {
 
             <div>
               <a href={`mailto:${personalInfo.email}`} className="contact-item">
-                <Mail size={17} style={{ color: "var(--terracotta)" }} />
+                <Mail size={17} style={{ color: "var(--apricot)" }} />
                 <span>{personalInfo.email}</span>
               </a>
 
               <a href={`tel:${personalInfo.phone.replace(/[^+\d]/g, "")}`} className="contact-item">
-                <Phone size={17} style={{ color: "var(--terracotta)" }} />
+                <Phone size={17} style={{ color: "var(--apricot)" }} />
                 <span>{personalInfo.phone}</span>
               </a>
 
@@ -127,7 +127,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="contact-item"
               >
-                <Github size={17} style={{ color: "var(--pine)" }} />
+                <Github size={17} style={{ color: "var(--lavender)" }} />
                 <span>github.com/SriMallikaArdhala</span>
               </a>
 
@@ -137,12 +137,12 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="contact-item"
               >
-                <Linkedin size={17} style={{ color: "var(--pine)" }} />
+                <Linkedin size={17} style={{ color: "var(--lavender)" }} />
                 <span>linkedin.com/in/mallika-b97027323</span>
               </a>
 
               <div className="contact-item">
-                <MapPin size={17} style={{ color: "var(--pine)" }} />
+                <MapPin size={17} style={{ color: "var(--lavender)" }} />
                 <span>{personalInfo.location}</span>
               </div>
             </div>
@@ -212,7 +212,7 @@ export default function Contact() {
             <MagneticButton
               as="button"
               type="submit"
-              className="btn btn-terracotta"
+              className="btn btn-apricot"
               style={{ width: "100%" }}
               disabled={sending}
             >

@@ -41,7 +41,7 @@ export default function Navbar({ activeSection }) {
             href={personalInfo.resumePdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-pine btn-sm"
+            className="btn btn-apricot btn-sm"
           >
             <Download size={14} />
             <span>Resume</span>

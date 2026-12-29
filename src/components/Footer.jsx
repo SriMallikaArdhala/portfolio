@@ -9,9 +9,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <h3 style={{ fontSize: "1.25rem", color: "var(--warm-white)" }}>{personalInfo.name}</h3>
-            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--sage)", marginTop: "4px" }}>
-              Java Full Stack Developer • 2026 B.Tech IT Graduate
+            <h3 style={{ fontSize: "1.25rem", color: "var(--cream)" }}>{personalInfo.name}</h3>
+            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--apricot)", marginTop: "4px" }}>
+              Java Full Stack &amp; Backend Developer • 2026 B.Tech IT
             </p>
           </div>
 
@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>Editorial Engineering Portfolio — {personalInfo.location}</p>
+          <p>Midnight Plum × Apricot Editorial Portfolio — {personalInfo.location}</p>
           <p>© {year} {personalInfo.name}. All rights reserved.</p>
         </div>
       </div>
