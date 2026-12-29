@@ -39,35 +39,47 @@ export default function Contact() {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    if (!serviceId || !templateId || !publicKey) {
-      setStatus({
-        type: "info",
-        text: `EmailJS environment variables (VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY) are not configured yet. Please email directly at ${personalInfo.email}.`,
-      });
-      return;
-    }
-
     setSending(true);
     setStatus(null);
 
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: name,
-          from_email: email,
-          subject,
-          message,
-          to_email: personalInfo.email,
-          reply_to: email,
-        },
-        { publicKey }
-      );
+      if (serviceId && templateId && publicKey) {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: name,
+            from_email: email,
+            subject,
+            message,
+            to_email: personalInfo.email,
+            reply_to: email,
+          },
+          { publicKey }
+        );
+      } else {
+        const res = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _subject: subject,
+            message,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data?.success === "false") {
+          throw new Error(data?.message || "Email delivery service rejected the request.");
+        }
+      }
 
       setStatus({
         type: "success",
-        text: "Your message has been delivered to Sri Mallika Ardhala. Thank you for reaching out!",
+        text: "Your message has been sent to Sri Mallika Ardhala. Thank you for reaching out!",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
