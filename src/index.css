@@ -118,23 +118,11 @@ button {
   background-color: var(--bg-alt);
 }
 
-/* Editorial Section Header */
+/* Clean Editorial Section Header (No Numbering) */
 .section-header {
-  display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 18px;
-  align-items: baseline;
   padding-bottom: 18px;
   margin-bottom: 36px;
   border-bottom: 1px solid var(--rule);
-}
-
-.section-index {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 2.2rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--teal);
 }
 
 .section-kicker {
@@ -330,27 +318,26 @@ button {
 
 .hero-bg-portrait {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 5%;
-  width: min(560px, 52vw);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 .hero-bg-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  opacity: 0.34;
+  object-position: 65% top;
+  opacity: 0.36;
   mix-blend-mode: multiply;
-  filter: saturate(0.7) contrast(1.06);
-  mask-image: radial-gradient(ellipse 64% 72% at 54% 48%, black 32%, rgba(0, 0, 0, 0.45) 64%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 64% 72% at 54% 48%, black 32%, rgba(0, 0, 0, 0.45) 64%, transparent 94%);
+  filter: saturate(0.75) contrast(1.06);
+  mask-image: radial-gradient(ellipse 74% 80% at 62% 46%, black 34%, rgba(0, 0, 0, 0.5) 68%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 62% 46%, black 34%, rgba(0, 0, 0, 0.5) 68%, transparent 98%);
 }
 
 [data-theme="dark"] .hero-bg-portrait-img {
@@ -562,116 +549,112 @@ button {
   color: var(--muted);
 }
 
-/* Graphical Wave Timeline with Sticky Note on Click (auto-closes on mouseleave) */
-.graph-timeline-wrap {
+/* Slanted / Alternating Graphical Experience Timeline */
+.slope-timeline {
   position: relative;
-  padding: 24px 0 12px;
+  display: grid;
+  gap: 28px;
+  padding: 16px 0;
 }
 
-.graph-svg-line {
+.slope-svg-track {
   position: absolute;
-  top: 52px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 60px;
+  height: 100%;
   pointer-events: none;
   z-index: 0;
 }
 
-.graph-nodes-grid {
+.slope-row {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
   gap: 16px;
-  align-items: start;
 }
 
-.graph-node-item {
-  position: relative;
+.slope-node-col {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  text-align: center;
 }
 
-.graph-node-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  color: var(--ink);
-}
-
-.graph-dot {
-  width: 22px;
-  height: 22px;
+.slope-dot {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--surface);
   border: 4px solid var(--teal);
-  box-shadow: 0 0 0 4px var(--teal-soft);
-  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+  box-shadow: 0 0 0 5px var(--teal-soft);
 }
 
-.graph-node-btn:hover .graph-dot,
-.graph-node-item.active .graph-dot {
-  transform: scale(1.22);
-  background: var(--teal);
+.slope-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.graph-period {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--teal);
-}
-
-.graph-heading {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.sticky-note-popup {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 270px;
-  margin-top: 10px;
-  padding: 18px;
-  background-color: var(--sticky-bg);
-  border: 1px solid var(--sticky-border);
-  border-top: 4px solid var(--teal);
-  border-radius: 10px;
+.slope-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--teal);
   box-shadow: var(--shadow-md);
-  text-align: left;
-  z-index: 40;
 }
 
-.sticky-note-popup h4 {
-  font-size: 1rem;
-  margin-bottom: 4px;
-}
-
-.sticky-note-org {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.74rem;
-  color: var(--teal);
+.slope-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
-.sticky-note-popup ul {
-  padding-left: 16px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  display: grid;
-  gap: 4px;
+.slope-period {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.slope-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--teal-soft);
+  color: var(--teal-deep);
+  font-weight: 600;
+}
+
+/* B.Tech Education Card */
+.edu-single-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--teal);
+  border-radius: 14px;
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.edu-score-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--teal-soft);
+  color: var(--teal-deep);
 }
 
 /* Projects Carousel */
@@ -988,11 +971,21 @@ button {
   color: var(--ink);
 }
 
-/* Footer */
+/* Dark Teal Footer */
 .footer {
-  background-color: var(--bg-alt);
-  color: var(--ink);
-  padding: 44px 0 28px;
+  background-color: #0f766e;
+  color: #f3f8f7;
+  padding: 46px 0 30px;
+}
+
+[data-theme="dark"] .footer {
+  background-color: #040d0c;
+  color: #ecfdf9;
+  border-top: 1px solid var(--rule);
+}
+
+.footer h3 {
+  color: #ffffff;
 }
 
 .footer-top {
@@ -1002,7 +995,7 @@ button {
   flex-wrap: wrap;
   gap: 24px;
   padding-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-nav {
@@ -1010,11 +1003,27 @@ button {
   flex-wrap: wrap;
   gap: 20px;
   font-size: 0.88rem;
-  color: var(--muted);
+  color: rgba(243, 248, 247, 0.86);
 }
 
 .footer-nav a:hover {
-  color: var(--teal);
+  color: #ffffff;
+}
+
+.footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.footer-social-btn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
 }
 
 .footer-bottom {
@@ -1024,7 +1033,7 @@ button {
   flex-wrap: wrap;
   gap: 12px;
   font-size: 0.84rem;
-  color: var(--muted);
+  color: rgba(243, 248, 247, 0.8);
 }
 
 .spin {
@@ -1038,7 +1047,6 @@ button {
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .section-header,
   .about-pillars-grid,
   .skills-progress-grid,
   .project-showcase-card,
@@ -1046,17 +1054,13 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .hero-bg-portrait {
-    right: 0;
-    width: 100%;
-    opacity: 0.45;
+  .slope-row {
+    grid-template-columns: 1fr;
   }
 
-  .hero-foreground-content {
-    margin-left: 0;
-  }
-
-  .graph-svg-line {
+  .slope-spacer,
+  .slope-node-col,
+  .slope-svg-track {
     display: none;
   }
 

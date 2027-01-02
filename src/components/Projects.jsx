@@ -42,11 +42,8 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease }}
         >
-          <span className="section-index">04</span>
-          <div>
-            <span className="section-kicker">Featured Java &amp; Full Stack Work</span>
-            <h2 className="section-title">Important Projects</h2>
-          </div>
+          <span className="section-kicker">Java &amp; Full Stack Work</span>
+          <h2 className="section-title">Projects</h2>
         </motion.div>
 
         <div className="carousel-header-bar">

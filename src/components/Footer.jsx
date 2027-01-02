@@ -9,8 +9,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <h3 style={{ fontSize: "1.2rem" }}>{personalInfo.name}</h3>
-            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--teal)", marginTop: "4px" }}>
+            <h3 style={{ fontSize: "1.22rem" }}>{personalInfo.name}</h3>
+            <p className="mono" style={{ fontSize: "0.78rem", color: "rgba(255, 255, 255, 0.85)", marginTop: "4px" }}>
               Java Full Stack &amp; Backend Developer • 2026 B.Tech IT
             </p>
           </div>
@@ -21,7 +21,8 @@ export default function Footer() {
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
-            <a href="#achievements">Achievements</a>
+            <a href="#education">Education</a>
+            <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
           </nav>
 
@@ -30,26 +31,26 @@ export default function Footer() {
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm"
+              className="footer-social-btn"
               aria-label="GitHub"
             >
-              <Github size={15} />
+              <Github size={16} />
             </a>
             <a
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline btn-sm"
+              className="footer-social-btn"
               aria-label="LinkedIn"
             >
-              <Linkedin size={15} />
+              <Linkedin size={16} />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="btn btn-outline btn-sm"
+              className="footer-social-btn"
               aria-label="Email"
             >
-              <Mail size={15} />
+              <Mail size={16} />
             </a>
           </div>
         </div>

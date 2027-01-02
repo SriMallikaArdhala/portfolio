@@ -1,31 +1,9 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { educationList, internships } from "../data/portfolioData";
+import { motion } from "framer-motion";
+import { internships } from "../data/portfolioData";
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Experience() {
-  const [activeKey, setActiveKey] = useState(null);
-
-  const combinedTimeline = [
-    ...internships.map((item, idx) => ({
-      key: `int-${idx}`,
-      period: item.period,
-      heading: item.role,
-      org: item.organization,
-      badge: item.grade,
-      bullets: item.details,
-    })),
-    ...educationList.map((edu, idx) => ({
-      key: `edu-${idx}`,
-      period: edu.period,
-      heading: edu.degree,
-      org: edu.institution,
-      badge: edu.score,
-      bullets: edu.note ? [edu.note] : [],
-    })),
-  ];
-
   return (
     <section className="section section-alt" id="experience">
       <div className="container">
@@ -36,87 +14,74 @@ export default function Experience() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease }}
         >
-          <span className="section-index">03</span>
-          <div>
-            <span className="section-kicker">Click Any Milestone to View Notes</span>
-            <h2 className="section-title">Experience &amp; Education Graph</h2>
-          </div>
+          <span className="section-kicker">Training &amp; Internships</span>
+          <h2 className="section-title">Experience</h2>
         </motion.div>
 
-        <div className="graph-timeline-wrap">
-          {/* Animated Graphical Wave Line */}
+        <div className="slope-timeline">
+          {/* Slanted / Zigzag Sloped Graph Line connecting alternating nodes */}
           <svg
-            className="graph-svg-line"
-            viewBox="0 0 1000 60"
+            className="slope-svg-track"
+            viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             <motion.path
-              d="M 20 30 Q 140 6, 260 30 T 500 30 T 740 30 T 980 30"
+              d="M 52 10 L 48 36 L 52 64 L 48 90"
               fill="none"
               stroke="var(--teal)"
-              strokeWidth="2.5"
-              strokeDasharray="6 6"
+              strokeWidth="0.6"
+              strokeDasharray="1.8 1.4"
               initial={{ pathLength: 0, opacity: 0.3 }}
-              whileInView={{ pathLength: 1, opacity: 0.7 }}
-              viewport={{ once: true, amount: 0.2 }}
+              whileInView={{ pathLength: 1, opacity: 0.85 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 1.2, ease }}
             />
           </svg>
 
-          <div className="graph-nodes-grid">
-            {combinedTimeline.map((item, idx) => {
-              const isOpen = activeKey === item.key;
-              return (
-                <motion.div
-                  key={item.key}
-                  className={`graph-node-item ${isOpen ? "active" : ""}`}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06, ease }}
-                  onMouseLeave={() => {
-                    if (isOpen) setActiveKey(null);
-                  }}
-                >
-                  <button
-                    type="button"
-                    className="graph-node-btn"
-                    onClick={() => setActiveKey(isOpen ? null : item.key)}
-                    aria-expanded={isOpen}
-                  >
-                    <span className="graph-dot" aria-hidden="true" />
-                    <span className="graph-period">{item.period}</span>
-                    <span className="graph-heading">{item.heading}</span>
-                  </button>
+          {internships.map((item, idx) => {
+            const onRight = idx % 2 === 0; // 1st Right, 2nd Left, 3rd Right, 4th Left
+            const cardEl = (
+              <motion.article
+                className="slope-card"
+                initial={{ opacity: 0, x: onRight ? 26 : -26 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                whileHover={{ y: -4 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease }}
+              >
+                <div className="slope-card-head">
+                  <span className="slope-period">{item.period}</span>
+                  <span className="slope-badge">{item.grade}</span>
+                </div>
+                <h3 style={{ fontSize: "1.22rem", marginBottom: "4px" }}>{item.role}</h3>
+                <p className="timeline-org">{item.organization}</p>
+                <ul className="clean-bullets">
+                  {item.details.map((d, i) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
+              </motion.article>
+            );
 
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        className="sticky-note-popup"
-                        initial={{ opacity: 0, y: -8, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                        transition={{ duration: 0.2, ease }}
-                      >
-                        <h4>{item.heading}</h4>
-                        <div className="sticky-note-org">
-                          {item.org} • {item.badge}
-                        </div>
-                        {item.bullets.length > 0 && (
-                          <ul>
-                            {item.bullets.map((b, i) => (
-                              <li key={i}>{b}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </div>
+            return (
+              <div className="slope-row" key={`${item.role}-${item.period}`}>
+                {onRight ? <div className="slope-spacer" /> : cardEl}
+
+                <div className="slope-node-col" aria-hidden="true">
+                  <motion.span
+                    className="slope-dot"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: idx * 0.08, ease }}
+                  />
+                </div>
+
+                {onRight ? cardEl : <div className="slope-spacer" />}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

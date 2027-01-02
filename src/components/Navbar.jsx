@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -7,7 +7,8 @@ const navItems = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "achievements", label: "Achievements" },
+  { id: "education", label: "Education" },
+  { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -18,7 +19,9 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
     <header className="navbar">
       <div className="container nav-inner">
         <a href="#home" className="nav-brand">
-          <span className="brand-monogram">SM</span>
+          <span className="brand-monogram" aria-hidden="true">
+            <Terminal size={17} />
+          </span>
           <span>Sri Mallika</span>
         </a>
 

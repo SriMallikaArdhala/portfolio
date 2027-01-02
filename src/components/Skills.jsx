@@ -1,16 +1,49 @@
 import { motion } from "framer-motion";
-import { skillGroups } from "../data/portfolioData";
 
 const ease = [0.22, 1, 0.36, 1];
 
-const progressLevels = {
-  "01": 90,
-  "02": 85,
-  "03": 80,
-  "04": 76,
-  "05": 86,
-  "06": 84,
-};
+const recruiterSkills = [
+  {
+    name: "Core Java & OOP / Collections",
+    pct: 90,
+    sub: ["Core Java", "OOP", "Collections", "Exception Handling", "DSA"],
+  },
+  {
+    name: "Spring Boot & REST APIs",
+    pct: 88,
+    sub: ["Spring Boot", "RESTful Services", "MVC", "Spring JDBC", "Maven"],
+  },
+  {
+    name: "MySQL & Relational Databases",
+    pct: 86,
+    sub: ["MySQL", "SQL Queries", "Joins", "Stored Procedures", "Schema Design"],
+  },
+  {
+    name: "Hibernate, JDBC, Servlets & JSP",
+    pct: 84,
+    sub: ["Hibernate", "JDBC", "Servlets", "JSP"],
+  },
+  {
+    name: "Microservices & API Integration",
+    pct: 82,
+    sub: ["Microservices", "PayPal API", "Postman", "API Debugging"],
+  },
+  {
+    name: "React.js, JavaScript, HTML & CSS",
+    pct: 80,
+    sub: ["React.js", "JavaScript", "HTML5", "CSS3"],
+  },
+  {
+    name: "Git, GitHub, IntelliJ & Eclipse",
+    pct: 85,
+    sub: ["Git", "GitHub", "IntelliJ IDEA", "Eclipse", "Jira"],
+  },
+  {
+    name: "AWS Cloud & Docker Fundamentals",
+    pct: 76,
+    sub: ["AWS S3", "AWS EC2", "Docker", "SDLC"],
+  },
+];
 
 export default function Skills() {
   return (
@@ -23,58 +56,52 @@ export default function Skills() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease }}
         >
-          <span className="section-index">02</span>
-          <div>
-            <span className="section-kicker">Technical Capabilities</span>
-            <h2 className="section-title">Tech Stack Progress</h2>
-          </div>
+          <span className="section-kicker">Hiring-Ready Capabilities</span>
+          <h2 className="section-title">Technical Skills</h2>
         </motion.div>
 
         <div className="skills-progress-grid">
-          {skillGroups.map((group, idx) => {
-            const pct = progressLevels[group.index] || 80;
-            return (
-              <motion.article
-                className="skill-progress-card"
-                key={group.category}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -3 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease }}
+          {recruiterSkills.map((skill, idx) => (
+            <motion.article
+              className="skill-progress-card"
+              key={skill.name}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease }}
+            >
+              <div className="skill-progress-top">
+                <span className="skill-progress-name">{skill.name}</span>
+                <span className="skill-progress-tag">{skill.pct}%</span>
+              </div>
+
+              <div
+                className="progress-track"
+                role="progressbar"
+                aria-valuenow={skill.pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={`${skill.name} ${skill.pct}%`}
               >
-                <div className="skill-progress-top">
-                  <span className="skill-progress-name">{group.category}</span>
-                  <span className="skill-progress-tag">{group.tag}</span>
-                </div>
+                <motion.div
+                  className="progress-fill"
+                  initial={{ width: "0%" }}
+                  whileInView={{ width: `${skill.pct}%` }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.9, delay: 0.08 + idx * 0.05, ease }}
+                />
+              </div>
 
-                <div
-                  className="progress-track"
-                  role="progressbar"
-                  aria-valuenow={pct}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={`${group.category} progress`}
-                >
-                  <motion.div
-                    className="progress-fill"
-                    initial={{ width: "0%" }}
-                    whileInView={{ width: `${pct}%` }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.9, delay: 0.1 + idx * 0.06, ease }}
-                  />
-                </div>
-
-                <div className="skill-sub-pills">
-                  {group.items.map((item) => (
-                    <span className="skill-sub-pill" key={item}>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
+              <div className="skill-sub-pills">
+                {skill.sub.map((item) => (
+                  <span className="skill-sub-pill" key={item}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

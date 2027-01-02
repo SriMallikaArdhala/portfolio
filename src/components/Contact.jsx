@@ -91,11 +91,8 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease }}
         >
-          <span className="section-index">06</span>
-          <div>
-            <span className="section-kicker">Correspondence</span>
-            <h2 className="section-title">Get In Touch</h2>
-          </div>
+          <span className="section-kicker">Correspondence</span>
+          <h2 className="section-title">Get In Touch</h2>
         </motion.div>
 
         <div className="contact-layout">
