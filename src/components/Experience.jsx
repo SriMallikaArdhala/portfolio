@@ -1,7 +1,33 @@
 import { motion } from "framer-motion";
+import { Cloud, Code2, Database, GitBranch, Layers, Server } from "lucide-react";
 import { internships } from "../data/portfolioData";
 
 const ease = [0.22, 1, 0.36, 1];
+
+const stackCallouts = [
+  [
+    { label: "Core Java", Icon: Code2 },
+    { label: "Spring Boot", Icon: Server },
+    { label: "React.js", Icon: Layers },
+    { label: "MySQL", Icon: Database },
+  ],
+  [
+    { label: "PayPal API", Icon: Server },
+    { label: "Microservices", Icon: Layers },
+    { label: "REST APIs", Icon: Code2 },
+    { label: "MySQL", Icon: Database },
+  ],
+  [
+    { label: "AWS S3", Icon: Cloud },
+    { label: "AWS EC2", Icon: Server },
+    { label: "Data Pipelines", Icon: Database },
+  ],
+  [
+    { label: "Spring Boot", Icon: Server },
+    { label: "JDBC", Icon: Database },
+    { label: "JSP & MVC", Icon: GitBranch },
+  ],
+];
 
 export default function Experience() {
   return (
@@ -19,7 +45,6 @@ export default function Experience() {
         </motion.div>
 
         <div className="slope-timeline">
-          {/* Straight Vertical Timeline Spine passing directly through milestone dots */}
           <svg
             className="slope-svg-track"
             viewBox="0 0 100 100"
@@ -41,7 +66,9 @@ export default function Experience() {
           </svg>
 
           {internships.map((item, idx) => {
-            const onRight = idx % 2 === 0; // 1st Right, 2nd Left, 3rd Right, 4th Left
+            const onRight = idx % 2 === 0;
+            const callouts = stackCallouts[idx] || [];
+
             const cardEl = (
               <motion.article
                 className="slope-card"
@@ -65,9 +92,27 @@ export default function Experience() {
               </motion.article>
             );
 
+            const techSpacer = (
+              <motion.div
+                className="slope-spacer slope-tech-callout"
+                initial={{ opacity: 0, x: onRight ? -20 : 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease }}
+                aria-hidden="true"
+              >
+                {callouts.map(({ label, Icon }) => (
+                  <span className="slope-tech-pill" key={label}>
+                    <Icon size={14} />
+                    <span>{label}</span>
+                  </span>
+                ))}
+              </motion.div>
+            );
+
             return (
               <div className="slope-row" key={`${item.role}-${item.period}`}>
-                {onRight ? <div className="slope-spacer" /> : cardEl}
+                {onRight ? techSpacer : cardEl}
 
                 <div className="slope-node-col" aria-hidden="true">
                   <motion.span
@@ -79,7 +124,7 @@ export default function Experience() {
                   />
                 </div>
 
-                {onRight ? cardEl : <div className="slope-spacer" />}
+                {onRight ? cardEl : techSpacer}
               </div>
             );
           })}

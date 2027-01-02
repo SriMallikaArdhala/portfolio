@@ -32,9 +32,20 @@ export default function Hero() {
 
   return (
     <section className="hero-teal" id="home">
+      {/* Right-Half Blended Background Portrait (Desktop: center to right edge; Mobile: full bg) */}
+      <motion.div
+        className="hero-right-bg"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.03 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, ease }}
+      >
+        <img src={profileImg} alt="" className="hero-photo-full" />
+      </motion.div>
+
       <div className="container">
         <div className="hero-split-grid">
-          {/* Left Column: Name, Rotating Domain, CTAs, Links */}
+          {/* Left Column: Starts from Container Left Margin */}
           <div className="hero-left-col">
             <motion.p
               className="hero-eyebrow"
@@ -134,34 +145,23 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Right Column: Full Hero Portrait + Floating About Paragraph at Bottom */}
-          <motion.div
-            className="hero-right-photo-box"
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.2, ease }}
-          >
-            <img
-              src={profileImg}
-              alt="Sri Mallika Ardhala — Java Full Stack Developer"
-              className="hero-photo-full"
-            />
-
+          {/* Right Bottom: Theme-Matched Floating About Card over Blended Portrait */}
+          <div className="hero-right-about-col">
             <motion.div
               className="hero-floating-about"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.55, ease }}
+              transition={{ duration: 0.6, delay: 0.5, ease }}
             >
               <span className="hero-floating-about-kicker">About Me</span>
               <p>
                 2026 B.Tech IT graduate (8.67/10 CGPA, no backlogs) specializing in Core Java,
                 Spring Boot, REST APIs, Microservices, MySQL, and React.js. Trained at HulkHire
                 Tech on PayPal payment services and currently honing full-stack engineering at
-                Codegnan—ready to write reliable production code from day one.
+                Codegnan—ready to build reliable software from day one.
               </p>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

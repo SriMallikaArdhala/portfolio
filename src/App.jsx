@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { MotionConfig, motion, useScroll } from "framer-motion";
+import { ArrowUp } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion, useScroll } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Skills from "./components/Skills";
@@ -24,6 +25,7 @@ const sectionIds = [
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-teal") || "light");
   const [activeSection, setActiveSection] = useState("home");
+  const [showTopBtn, setShowTopBtn] = useState(false);
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
@@ -34,6 +36,8 @@ export default function App() {
   useEffect(() => {
     const onScroll = () => {
       const top = window.scrollY;
+      setShowTopBtn(top > 320);
+
       let current = "home";
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -74,6 +78,23 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <AnimatePresence>
+        {showTopBtn && (
+          <motion.button
+            type="button"
+            className="back-to-top-btn"
+            aria-label="Scroll back to top"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            initial={{ opacity: 0, y: 14, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.9 }}
+            transition={{ duration: 0.22 }}
+          >
+            <ArrowUp size={18} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }
