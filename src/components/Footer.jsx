@@ -17,7 +17,6 @@ export default function Footer() {
 
           <nav className="footer-nav" aria-label="Footer Navigation">
             <a href="#home">Home</a>
-            <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>

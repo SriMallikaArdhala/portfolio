@@ -3,7 +3,6 @@ import { ArrowRight, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 
 const navItems = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },

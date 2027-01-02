@@ -5,7 +5,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Experience() {
   return (
-    <section className="section section-alt" id="experience">
+    <section className="section" id="experience">
       <div className="container">
         <motion.div
           className="section-header"

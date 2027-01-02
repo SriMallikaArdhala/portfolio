@@ -8,7 +8,7 @@ export default function Education() {
   const btech = educationList[0];
 
   return (
-    <section className="section section-alt" id="education">
+    <section className="section" id="education">
       <div className="container">
         <motion.div
           className="section-header"

@@ -33,7 +33,7 @@ export default function Projects() {
   const currentProject = projects[activeIdx];
 
   return (
-    <section className="section" id="projects">
+    <section className="section section-alt" id="projects">
       <div className="container">
         <motion.div
           className="section-header"

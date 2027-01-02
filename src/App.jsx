@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
@@ -13,7 +12,6 @@ import Footer from "./components/Footer";
 
 const sectionIds = [
   "home",
-  "about",
   "skills",
   "experience",
   "projects",
@@ -67,7 +65,6 @@ export default function App() {
 
       <main>
         <Hero />
-        <About />
         <Skills />
         <Experience />
         <Projects />

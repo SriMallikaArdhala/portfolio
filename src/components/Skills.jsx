@@ -47,7 +47,7 @@ const recruiterSkills = [
 
 export default function Skills() {
   return (
-    <section className="section" id="skills">
+    <section className="section section-alt" id="skills">
       <div className="container">
         <motion.div
           className="section-header"

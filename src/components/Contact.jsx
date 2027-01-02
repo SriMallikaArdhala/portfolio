@@ -55,8 +55,11 @@ export default function Contact() {
         serviceId,
         templateId,
         {
+          name,
           from_name: name,
+          email,
           from_email: email,
+          title: subject,
           subject,
           message,
           to_email: personalInfo.email,
@@ -82,7 +85,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="section" id="contact">
+    <section className="section section-alt" id="contact">
       <div className="container">
         <motion.div
           className="section-header"
