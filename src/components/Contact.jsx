@@ -39,47 +39,35 @@ export default function Contact() {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        type: "info",
+        text: `EmailJS keys (VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY) are not configured yet. Add them to .env (or share them to configure), or email directly at ${personalInfo.email}.`,
+      });
+      return;
+    }
+
     setSending(true);
     setStatus(null);
 
     try {
-      if (serviceId && templateId && publicKey) {
-        await emailjs.send(
-          serviceId,
-          templateId,
-          {
-            from_name: name,
-            from_email: email,
-            subject,
-            message,
-            to_email: personalInfo.email,
-            reply_to: email,
-          },
-          { publicKey }
-        );
-      } else {
-        const res = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            _subject: subject,
-            message,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data?.success === "false") {
-          throw new Error(data?.message || "Email delivery service rejected the request.");
-        }
-      }
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: name,
+          from_email: email,
+          subject,
+          message,
+          to_email: personalInfo.email,
+          reply_to: email,
+        },
+        { publicKey }
+      );
 
       setStatus({
         type: "success",
-        text: "Your message has been sent to Sri Mallika Ardhala. Thank you for reaching out!",
+        text: "Your message has been delivered to Sri Mallika Ardhala. Thank you for reaching out!",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
@@ -94,16 +82,16 @@ export default function Contact() {
   };
 
   return (
-    <section className="section surface-plum" id="contact">
+    <section className="section" id="contact">
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.55, ease }}
         >
-          <span className="section-index">08</span>
+          <span className="section-index">06</span>
           <div>
             <span className="section-kicker">Correspondence</span>
             <h2 className="section-title">Get In Touch</h2>
@@ -112,24 +100,24 @@ export default function Contact() {
 
         <div className="contact-layout">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease }}
+            transition={{ duration: 0.5, ease }}
           >
-            <p style={{ fontSize: "1.05rem", marginBottom: "22px" }}>
-              I am actively looking for 2026 graduate Java Full Stack Developer and Software
-              Engineer opportunities. Feel free to send a message or connect directly.
+            <p style={{ fontSize: "1.04rem", color: "var(--muted)", marginBottom: "22px" }}>
+              I am actively looking for 2026 graduate Java Full Stack Developer and Backend
+              Software Engineer opportunities. Feel free to send a message or connect directly.
             </p>
 
             <div>
               <a href={`mailto:${personalInfo.email}`} className="contact-item">
-                <Mail size={17} style={{ color: "var(--apricot)" }} />
+                <Mail size={17} style={{ color: "var(--teal)" }} />
                 <span>{personalInfo.email}</span>
               </a>
 
               <a href={`tel:${personalInfo.phone.replace(/[^+\d]/g, "")}`} className="contact-item">
-                <Phone size={17} style={{ color: "var(--apricot)" }} />
+                <Phone size={17} style={{ color: "var(--teal)" }} />
                 <span>{personalInfo.phone}</span>
               </a>
 
@@ -139,7 +127,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="contact-item"
               >
-                <Github size={17} style={{ color: "var(--lavender)" }} />
+                <Github size={17} style={{ color: "var(--terracotta)" }} />
                 <span>github.com/SriMallikaArdhala</span>
               </a>
 
@@ -149,12 +137,12 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="contact-item"
               >
-                <Linkedin size={17} style={{ color: "var(--lavender)" }} />
+                <Linkedin size={17} style={{ color: "var(--terracotta)" }} />
                 <span>linkedin.com/in/mallika-b97027323</span>
               </a>
 
               <div className="contact-item">
-                <MapPin size={17} style={{ color: "var(--lavender)" }} />
+                <MapPin size={17} style={{ color: "var(--teal)" }} />
                 <span>{personalInfo.location}</span>
               </div>
             </div>
@@ -164,10 +152,10 @@ export default function Contact() {
             className="contact-form"
             onSubmit={handleSubmit}
             noValidate
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.1, ease }}
+            transition={{ duration: 0.5, delay: 0.08, ease }}
           >
             <div className="form-field">
               <label htmlFor="full-name">Full Name</label>
@@ -175,7 +163,7 @@ export default function Contact() {
                 id="full-name"
                 name="name"
                 type="text"
-                placeholder="Your full name"
+                placeholder="Recruiter / Hiring Manager Name"
                 value={form.name}
                 onChange={handleChange}
                 required
@@ -201,7 +189,7 @@ export default function Contact() {
                 id="subject"
                 name="subject"
                 type="text"
-                placeholder="Java Full Stack Opportunity / Collaboration"
+                placeholder="Java Full Stack Opportunity"
                 value={form.subject}
                 onChange={handleChange}
                 required
@@ -224,7 +212,7 @@ export default function Contact() {
             <MagneticButton
               as="button"
               type="submit"
-              className="btn btn-apricot"
+              className="btn btn-primary"
               style={{ width: "100%" }}
               disabled={sending}
             >

@@ -5,14 +5,14 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Skills() {
   return (
-    <section className="section surface-deep" id="skills">
+    <section className="section surface-light" id="skills">
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.55, ease }}
         >
           <span className="section-index">02</span>
           <div>
@@ -26,22 +26,22 @@ export default function Skills() {
             <motion.div
               className="skill-cluster"
               key={group.category}
-              initial={{ opacity: 0, y: 22 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -6, scale: 1.015 }}
+              whileHover={{ y: -4 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease }}
             >
               <div className="skill-cluster-head">
-                <span className="skill-cluster-idx">{group.index}</span>
                 <h3>{group.category}</h3>
+                <span className="skill-cluster-idx">{group.index}</span>
               </div>
               <div className="skill-tags">
                 {group.items.map((item) => (
                   <motion.span
                     className="skill-tag"
                     key={item}
-                    whileHover={{ scale: 1.06, y: -2 }}
+                    whileHover={{ y: -2 }}
                     transition={{ type: "spring", stiffness: 320, damping: 20 }}
                   >
                     {item}

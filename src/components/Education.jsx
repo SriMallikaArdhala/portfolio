@@ -5,14 +5,14 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Education() {
   return (
-    <section className="section surface-cream" id="education">
+    <section className="section surface-warm" id="education">
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.55, ease }}
         >
           <span className="section-index">05</span>
           <div>
@@ -26,25 +26,23 @@ export default function Education() {
             <motion.div
               className="edu-row"
               key={edu.degree}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
-              whileHover={{ x: 6 }}
+              whileHover={{ x: 4 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08, ease }}
             >
-              <span className="mono" style={{ fontSize: "0.85rem", color: "#8c5223" }}>
+              <span className="mono" style={{ fontSize: "0.85rem", color: "var(--terracotta)", fontWeight: 600 }}>
                 {edu.period}
               </span>
               <div>
-                <h3 style={{ fontSize: "1.22rem" }}>{edu.degree}</h3>
-                <p style={{ color: "rgba(37, 36, 58, 0.78)", fontSize: "0.95rem" }}>
-                  {edu.institution}
-                </p>
+                <h3 style={{ fontSize: "1.18rem" }}>{edu.degree}</h3>
+                <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>{edu.institution}</p>
               </div>
               <div style={{ textAlign: "right" }}>
                 <div className="edu-score-badge">{edu.score}</div>
                 {edu.note && (
-                  <div className="mono" style={{ fontSize: "0.75rem", color: "#8c5223", marginTop: "6px" }}>
+                  <div className="mono" style={{ fontSize: "0.75rem", color: "var(--teal)", marginTop: "6px" }}>
                     {edu.note}
                   </div>
                 )}

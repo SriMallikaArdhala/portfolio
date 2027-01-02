@@ -9,8 +9,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-top">
           <div>
-            <h3 style={{ fontSize: "1.25rem", color: "var(--cream)" }}>{personalInfo.name}</h3>
-            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--apricot)", marginTop: "4px" }}>
+            <h3 style={{ fontSize: "1.2rem" }}>{personalInfo.name}</h3>
+            <p className="mono" style={{ fontSize: "0.78rem", color: "var(--teal)", marginTop: "4px" }}>
               Java Full Stack &amp; Backend Developer • 2026 B.Tech IT
             </p>
           </div>
@@ -30,7 +30,7 @@ export default function Footer() {
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-light btn-sm"
+              className="btn btn-outline btn-sm"
               aria-label="GitHub"
             >
               <Github size={15} />
@@ -39,14 +39,14 @@ export default function Footer() {
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-light btn-sm"
+              className="btn btn-outline btn-sm"
               aria-label="LinkedIn"
             >
               <Linkedin size={15} />
             </a>
             <a
               href={`mailto:${personalInfo.email}`}
-              className="btn btn-outline-light btn-sm"
+              className="btn btn-outline btn-sm"
               aria-label="Email"
             >
               <Mail size={15} />
@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>Midnight Plum × Apricot Editorial Portfolio — {personalInfo.location}</p>
+          <p>{personalInfo.location}</p>
           <p>© {year} {personalInfo.name}. All rights reserved.</p>
         </div>
       </div>

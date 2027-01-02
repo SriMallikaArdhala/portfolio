@@ -5,8 +5,8 @@ const navItems = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ];
@@ -20,7 +20,6 @@ export default function Navbar({ activeSection }) {
         <a href="#home" className="nav-brand">
           <span className="brand-monogram">SM</span>
           <span>Sri Mallika</span>
-          <span className="brand-sep" aria-hidden="true" />
         </a>
 
         <nav className={`nav-links ${menuOpen ? "open" : ""}`} aria-label="Primary Navigation">
@@ -37,7 +36,7 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         <div className="nav-actions">
-          <a href="#contact" className="btn btn-apricot btn-sm">
+          <a href="#contact" className="btn btn-primary btn-sm">
             <span>Let&apos;s Connect</span>
             <ArrowRight size={14} />
           </a>
