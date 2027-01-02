@@ -1,38 +1,33 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { educationList, internships } from "../data/portfolioData";
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Experience() {
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 80%", "end 60%"],
-  });
-  const spineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [activeKey, setActiveKey] = useState(null);
 
   const combinedTimeline = [
-    ...internships.map((item) => ({
-      kind: "Training / Internship",
+    ...internships.map((item, idx) => ({
+      key: `int-${idx}`,
       period: item.period,
-      badge: item.grade,
-      title: item.role,
+      heading: item.role,
       org: item.organization,
+      badge: item.grade,
       bullets: item.details,
     })),
-    ...educationList.map((edu) => ({
-      kind: "Education",
+    ...educationList.map((edu, idx) => ({
+      key: `edu-${idx}`,
       period: edu.period,
-      badge: edu.score,
-      title: edu.degree,
+      heading: edu.degree,
       org: edu.institution,
+      badge: edu.score,
       bullets: edu.note ? [edu.note] : [],
     })),
   ];
 
   return (
-    <section className="section" id="experience">
+    <section className="section section-alt" id="experience">
       <div className="container">
         <motion.div
           className="section-header"
@@ -43,51 +38,85 @@ export default function Experience() {
         >
           <span className="section-index">03</span>
           <div>
-            <span className="section-kicker">Chronological Journey</span>
-            <h2 className="section-title">Experience &amp; Education Timeline</h2>
+            <span className="section-kicker">Click Any Milestone to View Notes</span>
+            <h2 className="section-title">Experience &amp; Education Graph</h2>
           </div>
         </motion.div>
 
-        <div ref={timelineRef} className="timeline-shell">
-          <div className="timeline-spine-bg" aria-hidden="true">
-            <motion.div className="timeline-spine-fill" style={{ scaleY: spineScale }} />
-          </div>
+        <div className="graph-timeline-wrap">
+          {/* Animated Graphical Wave Line */}
+          <svg
+            className="graph-svg-line"
+            viewBox="0 0 1000 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <motion.path
+              d="M 20 30 Q 140 6, 260 30 T 500 30 T 740 30 T 980 30"
+              fill="none"
+              stroke="var(--teal)"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              initial={{ pathLength: 0, opacity: 0.3 }}
+              whileInView={{ pathLength: 1, opacity: 0.7 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1.2, ease }}
+            />
+          </svg>
 
-          {combinedTimeline.map((item, idx) => (
-            <motion.article
-              className="timeline-entry"
-              key={`${item.title}-${item.period}`}
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              whileHover={{ x: 4 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.05, ease }}
-            >
-              <span className="timeline-node" aria-hidden="true" />
-              <div className="timeline-meta">
-                <div className="timeline-period">{item.period}</div>
-                <span className="timeline-badge">{item.badge}</span>
-              </div>
-
-              <div>
-                <span
-                  className="mono"
-                  style={{ fontSize: "0.72rem", color: "var(--muted)", textTransform: "uppercase" }}
+          <div className="graph-nodes-grid">
+            {combinedTimeline.map((item, idx) => {
+              const isOpen = activeKey === item.key;
+              return (
+                <motion.div
+                  key={item.key}
+                  className={`graph-node-item ${isOpen ? "active" : ""}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease }}
+                  onMouseLeave={() => {
+                    if (isOpen) setActiveKey(null);
+                  }}
                 >
-                  {item.kind}
-                </span>
-                <h3 style={{ fontSize: "1.25rem", marginTop: "3px" }}>{item.title}</h3>
-                <p className="timeline-org">{item.org}</p>
-                {item.bullets.length > 0 && (
-                  <ul className="clean-bullets">
-                    {item.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </motion.article>
-          ))}
+                  <button
+                    type="button"
+                    className="graph-node-btn"
+                    onClick={() => setActiveKey(isOpen ? null : item.key)}
+                    aria-expanded={isOpen}
+                  >
+                    <span className="graph-dot" aria-hidden="true" />
+                    <span className="graph-period">{item.period}</span>
+                    <span className="graph-heading">{item.heading}</span>
+                  </button>
+
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        className="sticky-note-popup"
+                        initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                        transition={{ duration: 0.2, ease }}
+                      >
+                        <h4>{item.heading}</h4>
+                        <div className="sticky-note-org">
+                          {item.org} • {item.badge}
+                        </div>
+                        {item.bullets.length > 0 && (
+                          <ul>
+                            {item.bullets.map((b, i) => (
+                              <li key={i}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ const ease = [0.22, 1, 0.36, 1];
 
 export default function Certifications() {
   return (
-    <section className="section" id="achievements">
+    <section className="section section-alt" id="achievements">
       <div className="container">
         <motion.div
           className="section-header"

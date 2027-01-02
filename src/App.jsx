@@ -21,8 +21,14 @@ const sectionIds = [
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-teal") || "light");
   const [activeSection, setActiveSection] = useState("home");
   const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme-teal", theme);
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,7 +56,11 @@ export default function App() {
         aria-hidden="true"
       />
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+      />
 
       <main>
         <Hero />

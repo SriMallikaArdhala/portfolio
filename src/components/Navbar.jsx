@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -11,7 +11,7 @@ const navItems = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({ activeSection }) {
+export default function Navbar({ activeSection, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -36,6 +36,16 @@ export default function Navbar({ activeSection }) {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onToggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+          </button>
+
           <a href="#contact" className="btn btn-primary btn-sm">
             <span>Let&apos;s Connect</span>
             <ArrowRight size={14} />
@@ -43,7 +53,7 @@ export default function Navbar({ activeSection }) {
 
           <button
             type="button"
-            className="menu-btn"
+            className="icon-btn menu-btn"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
