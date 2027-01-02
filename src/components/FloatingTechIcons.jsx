@@ -87,16 +87,16 @@ export function TechLogo({ name, size = 28 }) {
 }
 
 const floatingNodes = [
-  { name: "java", top: "14%", left: "2.5%", dur: 6.2 },
-  { name: "spring", top: "24%", right: "2.5%", dur: 7.1 },
-  { name: "react", top: "40%", left: "2%", dur: 6.8 },
-  { name: "html", top: "52%", right: "2.5%", dur: 7.5 },
-  { name: "css", top: "64%", left: "2.5%", dur: 6.5 },
-  { name: "js", top: "74%", right: "2.5%", dur: 7.0 },
-  { name: "mysql", top: "84%", left: "2.5%", dur: 6.4 },
-  { name: "aws", top: "33%", right: "1.8%", dur: 7.8 },
-  { name: "docker", top: "88%", right: "2.5%", dur: 6.9 },
-  { name: "git", top: "56%", left: "1.8%", dur: 7.3 },
+  { name: "java", top: "14%", left: "4%", size: 36, dur: 6.2 },
+  { name: "spring", top: "16%", left: "58%", size: 34, dur: 7.1 },
+  { name: "react", top: "28%", left: "89%", size: 38, dur: 6.8 },
+  { name: "html", top: "44%", left: "12%", size: 34, dur: 7.5 },
+  { name: "css", top: "48%", left: "72%", size: 34, dur: 6.5 },
+  { name: "js", top: "62%", left: "38%", size: 32, dur: 7.0 },
+  { name: "mysql", top: "68%", left: "90%", size: 36, dur: 6.4 },
+  { name: "aws", top: "78%", left: "16%", size: 38, dur: 7.8 },
+  { name: "docker", top: "86%", left: "64%", size: 36, dur: 6.9 },
+  { name: "git", top: "84%", left: "3%", size: 34, dur: 7.3 },
 ];
 
 export default function FloatingTechIcons() {
@@ -106,8 +106,8 @@ export default function FloatingTechIcons() {
         <motion.div
           key={node.name}
           className="floating-tech-badge"
-          style={{ top: node.top, left: node.left, right: node.right }}
-          animate={{ y: [0, -10, 0], rotate: [0, idx % 2 === 0 ? 4 : -4, 0] }}
+          style={{ top: node.top, left: node.left }}
+          animate={{ y: [0, -12, 0], rotate: [0, idx % 2 === 0 ? 5 : -5, 0] }}
           transition={{
             duration: node.dur,
             repeat: Infinity,
@@ -115,7 +115,7 @@ export default function FloatingTechIcons() {
             delay: idx * 0.35,
           }}
         >
-          <TechLogo name={node.name} size={26} />
+          <TechLogo name={node.name} size={node.size} />
         </motion.div>
       ))}
     </div>

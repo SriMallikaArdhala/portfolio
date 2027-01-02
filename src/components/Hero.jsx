@@ -20,10 +20,10 @@ const rotatingDomains = [
   "REACT.JS & MYSQL DEVELOPER",
 ];
 
-const introWords =
-  "2026 B.Tech IT graduate (8.67/10 CGPA, no backlogs) specializing in Core Java, Spring Boot, REST APIs, Microservices, MySQL, and React.js. Trained at HulkHire Tech on PayPal payment services and currently training in Java Full Stack at Codegnan—ready to build reliable software from day one.".split(
-    " "
-  );
+const introText =
+  "I am looking for an opportunity to prove my potential and contribute value to your organization. As a fresher, I bring strong technical knowledge, quick learning ability, adaptability, and a positive attitude towards challenges. I may not know everything today, but I am confident in my ability to learn and grow. If you hire me, I will take responsibility, work sincerely, collaborate with the team, and give my best to contribute to the company's success.";
+
+const introWords = introText.split(" ");
 
 export default function Hero() {
   const [domainIdx, setDomainIdx] = useState(0);
@@ -56,7 +56,7 @@ export default function Hero() {
         <img src={profileImg} alt="" className="hero-photo-full" />
       </motion.div>
 
-      <div className="container">
+      <div className="container hero-container">
         <div className="hero-split-grid">
           <div className="hero-left-col">
             <motion.p
@@ -159,10 +159,15 @@ export default function Hero() {
 
           {/* Right Bottom: Looping Word-by-Word Plain Text Over Portrait (No Card, No Heading) */}
           <div className="hero-right-about-col">
-            <p className="hero-typewriter-overlay" aria-live="off">
-              {introWords.slice(0, wordCount).join(" ")}
-              <span className="typewriter-cursor" aria-hidden="true" />
-            </p>
+            <div className="hero-typewriter-stack">
+              <p className="hero-typewriter-overlay hero-typewriter-sizer" aria-hidden="true">
+                {introText}
+              </p>
+              <p className="hero-typewriter-overlay" aria-live="off">
+                {introWords.slice(0, wordCount).join(" ")}
+                <span className="typewriter-cursor" aria-hidden="true" />
+              </p>
+            </div>
           </div>
         </div>
       </div>

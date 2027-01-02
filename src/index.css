@@ -18,20 +18,20 @@
 }
 
 [data-theme="dark"] {
-  --bg: #071413;
-  --bg-alt: #0c1d1b;
-  --surface: #112624;
-  --teal: #14b8a6;
-  --teal-deep: #2dd4bf;
-  --teal-bright: #5eead4;
-  --teal-soft: rgba(20, 184, 166, 0.14);
-  --ink: #ecfdf9;
-  --muted: #98b8b3;
-  --rule: rgba(45, 212, 191, 0.16);
-  --sticky-bg: #152e2b;
-  --sticky-border: rgba(45, 212, 191, 0.4);
-  --shadow-sm: 0 12px 28px -16px rgba(0, 0, 0, 0.6);
-  --shadow-md: 0 22px 46px -20px rgba(0, 0, 0, 0.75);
+  --bg: #101417;
+  --bg-alt: #161b20;
+  --surface: #1c2228;
+  --teal: #3b9c92;
+  --teal-deep: #2d7d75;
+  --teal-bright: #7cc4bc;
+  --teal-soft: rgba(59, 156, 146, 0.14);
+  --ink: #f1f5f4;
+  --muted: #9aa7a5;
+  --rule: rgba(241, 245, 244, 0.1);
+  --sticky-bg: #222930;
+  --sticky-border: rgba(124, 196, 188, 0.35);
+  --shadow-sm: 0 12px 28px -16px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 22px 46px -20px rgba(0, 0, 0, 0.7);
 }
 
 *,
@@ -103,6 +103,11 @@ button {
   background: linear-gradient(90deg, var(--teal), var(--teal-bright));
   z-index: 250;
   transform-origin: left;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
 }
 
 /* Distinct Alternating Sections */
@@ -196,13 +201,54 @@ button {
   position: sticky;
   top: 0;
   z-index: 120;
-  background-color: rgba(243, 248, 247, 0.9);
+  background-color: rgba(15, 42, 40, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f8f7;
 }
 
 [data-theme="dark"] .navbar {
-  background-color: rgba(7, 20, 19, 0.9);
+  background-color: rgba(9, 12, 14, 0.96);
+  border-bottom: 1px solid rgba(241, 245, 244, 0.08);
+}
+
+.navbar .nav-brand {
+  color: #f3f8f7;
+}
+
+.navbar .nav-link {
+  color: rgba(243, 248, 247, 0.76);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #5eead4;
+}
+
+.navbar .nav-link::after {
+  background-color: #5eead4;
+}
+
+.navbar .icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f3f8f7;
+}
+
+.navbar .icon-btn:hover {
+  border-color: #5eead4;
+  color: #5eead4;
+}
+
+.navbar .btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f3f8f7;
+}
+
+.navbar .btn-outline:hover {
+  border-color: #5eead4;
+  color: #5eead4;
 }
 
 .nav-inner {
@@ -350,6 +396,13 @@ button {
   filter: saturate(0.75) contrast(1.08);
 }
 
+.hero-container {
+  width: 100%;
+  max-width: none;
+  padding-left: max(5%, calc((100vw - 1140px) / 2));
+  padding-right: 28px;
+}
+
 .hero-split-grid {
   position: relative;
   z-index: 2;
@@ -368,23 +421,35 @@ button {
 
 .hero-right-about-col {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: flex-end;
-  padding-bottom: 12px;
+  align-self: end;
+  padding-top: 230px;
+  padding-bottom: 24px;
+}
+
+.hero-typewriter-stack {
+  display: grid;
+  width: 100%;
 }
 
 .hero-typewriter-overlay {
-  width: min(470px, 100%);
-  font-size: 1rem;
-  line-height: 1.68;
+  grid-area: 1 / 1;
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.62;
   font-weight: 500;
   color: var(--ink);
   text-shadow: 0 1px 14px rgba(243, 248, 247, 0.95);
-  min-height: 112px;
+}
+
+.hero-typewriter-sizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 [data-theme="dark"] .hero-typewriter-overlay {
-  text-shadow: 0 1px 14px rgba(7, 20, 19, 0.95);
+  text-shadow: 0 1px 14px rgba(16, 20, 23, 0.95);
 }
 
 .typewriter-cursor {
@@ -412,12 +477,12 @@ button {
 
 .floating-tech-badge {
   position: absolute;
-  opacity: 0.34;
+  opacity: 0.24;
   filter: drop-shadow(0 6px 14px rgba(15, 36, 34, 0.12));
 }
 
 [data-theme="dark"] .floating-tech-badge {
-  opacity: 0.28;
+  opacity: 0.2;
 }
 
 .hero-eyebrow {
@@ -1193,8 +1258,27 @@ button {
     -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 42%, black 35%, transparent 95%);
   }
 
+  .hero-container {
+    width: min(1140px, 90%);
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .hero-right-about-col {
     justify-content: flex-start;
+    padding-top: 12px;
+    padding-bottom: 0;
+  }
+
+  .navbar .nav-links {
+    background-color: #0f2a28;
+    border-left-color: rgba(255, 255, 255, 0.12);
+  }
+
+  [data-theme="dark"] .navbar .nav-links {
+    background-color: #0b0e10;
+    border-left-color: rgba(241, 245, 244, 0.1);
   }
 
   .slope-row {
