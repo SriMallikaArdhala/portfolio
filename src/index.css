@@ -370,46 +370,54 @@ button {
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
+  padding-bottom: 12px;
 }
 
-.hero-floating-about {
-  width: min(460px, 100%);
-  padding: 20px 22px;
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--teal);
+.hero-typewriter-overlay {
+  width: min(470px, 100%);
+  font-size: 1rem;
+  line-height: 1.68;
+  font-weight: 500;
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  text-shadow: 0 1px 14px rgba(243, 248, 247, 0.95);
+  min-height: 112px;
 }
 
-.hero-floating-about:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+[data-theme="dark"] .hero-typewriter-overlay {
+  text-shadow: 0 1px 14px rgba(7, 20, 19, 0.95);
 }
 
-[data-theme="dark"] .hero-floating-about {
-  background-color: rgba(17, 38, 36, 0.86);
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background-color: var(--teal);
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: blinkCaret 0.85s step-end infinite;
 }
 
-.hero-floating-about-kicker {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--teal);
-  font-weight: 600;
-  margin-bottom: 6px;
-  display: block;
+@keyframes blinkCaret {
+  50% { opacity: 0; }
 }
 
-.hero-floating-about p {
-  font-size: 0.91rem;
-  line-height: 1.58;
-  color: var(--muted);
+/* Floating Real Tech Stack Icons Layer */
+.floating-tech-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-tech-badge {
+  position: absolute;
+  opacity: 0.34;
+  filter: drop-shadow(0 6px 14px rgba(15, 36, 34, 0.12));
+}
+
+[data-theme="dark"] .floating-tech-badge {
+  opacity: 0.28;
 }
 
 .hero-eyebrow {
@@ -1235,6 +1243,10 @@ button {
 
   .project-showcase-card {
     padding: 24px;
+  }
+
+  .floating-tech-layer {
+    display: none;
   }
 }
 

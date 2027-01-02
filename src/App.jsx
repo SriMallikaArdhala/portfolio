@@ -10,6 +10,7 @@ import Education from "./components/Education";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import FloatingTechIcons from "./components/FloatingTechIcons";
 
 const sectionIds = [
   "home",
@@ -66,6 +67,8 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
       />
+
+      <FloatingTechIcons />
 
       <main>
         <Hero />

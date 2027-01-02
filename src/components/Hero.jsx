@@ -20,8 +20,14 @@ const rotatingDomains = [
   "REACT.JS & MYSQL DEVELOPER",
 ];
 
+const introWords =
+  "2026 B.Tech IT graduate (8.67/10 CGPA, no backlogs) specializing in Core Java, Spring Boot, REST APIs, Microservices, MySQL, and React.js. Trained at HulkHire Tech on PayPal payment services and currently training in Java Full Stack at Codegnan—ready to build reliable software from day one.".split(
+    " "
+  );
+
 export default function Hero() {
   const [domainIdx, setDomainIdx] = useState(0);
+  const [wordCount, setWordCount] = useState(1);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -30,9 +36,16 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const delay = wordCount >= introWords.length ? 2600 : 140;
+    const timer = setTimeout(() => {
+      setWordCount((prev) => (prev >= introWords.length ? 1 : prev + 1));
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [wordCount]);
+
   return (
     <section className="hero-teal" id="home">
-      {/* Right-Half Blended Background Portrait (Desktop: center to right edge; Mobile: full bg) */}
       <motion.div
         className="hero-right-bg"
         aria-hidden="true"
@@ -45,7 +58,6 @@ export default function Hero() {
 
       <div className="container">
         <div className="hero-split-grid">
-          {/* Left Column: Starts from Container Left Margin */}
           <div className="hero-left-col">
             <motion.p
               className="hero-eyebrow"
@@ -145,22 +157,12 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Right Bottom: Theme-Matched Floating About Card over Blended Portrait */}
+          {/* Right Bottom: Looping Word-by-Word Plain Text Over Portrait (No Card, No Heading) */}
           <div className="hero-right-about-col">
-            <motion.div
-              className="hero-floating-about"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5, ease }}
-            >
-              <span className="hero-floating-about-kicker">About Me</span>
-              <p>
-                2026 B.Tech IT graduate (8.67/10 CGPA, no backlogs) specializing in Core Java,
-                Spring Boot, REST APIs, Microservices, MySQL, and React.js. Trained at HulkHire
-                Tech on PayPal payment services and currently honing full-stack engineering at
-                Codegnan—ready to build reliable software from day one.
-              </p>
-            </motion.div>
+            <p className="hero-typewriter-overlay" aria-live="off">
+              {introWords.slice(0, wordCount).join(" ")}
+              <span className="typewriter-cursor" aria-hidden="true" />
+            </p>
           </div>
         </div>
       </div>

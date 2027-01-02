@@ -1,45 +1,54 @@
 import { motion } from "framer-motion";
+import { TechLogo } from "./FloatingTechIcons";
 
 const ease = [0.22, 1, 0.36, 1];
 
 const recruiterSkills = [
   {
     name: "Core Java & OOP / Collections",
+    icon: "java",
     pct: 90,
     sub: ["Core Java", "OOP", "Collections", "Exception Handling", "DSA"],
   },
   {
     name: "Spring Boot & REST APIs",
+    icon: "spring",
     pct: 88,
     sub: ["Spring Boot", "RESTful Services", "MVC", "Spring JDBC", "Maven"],
   },
   {
     name: "MySQL & Relational Databases",
+    icon: "mysql",
     pct: 86,
     sub: ["MySQL", "SQL Queries", "Joins", "Stored Procedures", "Schema Design"],
   },
   {
     name: "Hibernate, JDBC, Servlets & JSP",
+    icon: "java",
     pct: 84,
     sub: ["Hibernate", "JDBC", "Servlets", "JSP"],
   },
   {
     name: "Microservices & API Integration",
+    icon: "spring",
     pct: 82,
     sub: ["Microservices", "PayPal API", "Postman", "API Debugging"],
   },
   {
     name: "React.js, JavaScript, HTML & CSS",
+    icon: "react",
     pct: 80,
     sub: ["React.js", "JavaScript", "HTML5", "CSS3"],
   },
   {
     name: "Git, GitHub, IntelliJ & Eclipse",
+    icon: "git",
     pct: 85,
     sub: ["Git", "GitHub", "IntelliJ IDEA", "Eclipse", "Jira"],
   },
   {
     name: "AWS Cloud & Docker Fundamentals",
+    icon: "aws",
     pct: 76,
     sub: ["AWS S3", "AWS EC2", "Docker", "SDLC"],
   },
@@ -72,7 +81,10 @@ export default function Skills() {
               transition={{ duration: 0.45, delay: idx * 0.05, ease }}
             >
               <div className="skill-progress-top">
-                <span className="skill-progress-name">{skill.name}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <TechLogo name={skill.icon} size={20} />
+                  <span className="skill-progress-name">{skill.name}</span>
+                </span>
                 <span className="skill-progress-tag">{skill.pct}%</span>
               </div>
 
