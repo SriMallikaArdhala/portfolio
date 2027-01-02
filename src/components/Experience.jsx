@@ -19,23 +19,24 @@ export default function Experience() {
         </motion.div>
 
         <div className="slope-timeline">
-          {/* Slanted / Zigzag Sloped Graph Line connecting alternating nodes */}
+          {/* Straight Vertical Timeline Spine passing directly through milestone dots */}
           <svg
             className="slope-svg-track"
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <motion.path
-              d="M 52 10 L 48 36 L 52 64 L 48 90"
-              fill="none"
+            <motion.line
+              x1="50"
+              y1="6"
+              x2="50"
+              y2="94"
               stroke="var(--teal)"
-              strokeWidth="0.6"
-              strokeDasharray="1.8 1.4"
+              strokeWidth="0.65"
               initial={{ pathLength: 0, opacity: 0.3 }}
               whileInView={{ pathLength: 1, opacity: 0.85 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 1.2, ease }}
+              transition={{ duration: 1.1, ease }}
             />
           </svg>
 

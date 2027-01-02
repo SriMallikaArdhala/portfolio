@@ -318,8 +318,10 @@ button {
 
 .hero-bg-portrait {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  bottom: 0;
+  right: 3%;
+  width: min(540px, 44vw);
   height: 100%;
   z-index: 0;
   pointer-events: none;
@@ -331,19 +333,19 @@ button {
 .hero-bg-portrait-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 65% top;
-  opacity: 0.36;
+  object-fit: contain;
+  object-position: right center;
+  opacity: 0.62;
   mix-blend-mode: multiply;
-  filter: saturate(0.75) contrast(1.06);
-  mask-image: radial-gradient(ellipse 74% 80% at 62% 46%, black 34%, rgba(0, 0, 0, 0.5) 68%, transparent 98%);
-  -webkit-mask-image: radial-gradient(ellipse 74% 80% at 62% 46%, black 34%, rgba(0, 0, 0, 0.5) 68%, transparent 98%);
+  filter: saturate(0.85) contrast(1.04);
+  mask-image: radial-gradient(ellipse 78% 82% at 54% 48%, black 46%, rgba(0, 0, 0, 0.55) 74%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 54% 48%, black 46%, rgba(0, 0, 0, 0.55) 74%, transparent 98%);
 }
 
 [data-theme="dark"] .hero-bg-portrait-img {
-  opacity: 0.3;
+  opacity: 0.52;
   mix-blend-mode: lighten;
-  filter: saturate(0.65) contrast(1.08);
+  filter: saturate(0.8) contrast(1.06);
 }
 
 .hero-foreground-content {
@@ -1052,6 +1054,21 @@ button {
   .project-showcase-card,
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .hero-bg-portrait {
+    right: 0;
+    width: 100%;
+  }
+
+  .hero-bg-portrait-img {
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.36;
+  }
+
+  .hero-foreground-content {
+    margin-left: 0;
   }
 
   .slope-row {
